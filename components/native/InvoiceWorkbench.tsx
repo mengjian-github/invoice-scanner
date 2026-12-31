@@ -418,6 +418,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
         <div
           className="inv-pane inv-pane-result"
           ref={resultRef}
+          data-tool-output=""
           data-shipsite-sample={lastSample !== null ? "true" : undefined}
         >
           <div className="inv-fields">
@@ -512,7 +513,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
           </div>
 
           <div className="inv-verdict-wrap">
-            <p className="inv-verdict double-rule" data-tool-output="">
+            <p className="inv-verdict double-rule">
               {verdictLine}
             </p>
           </div>
