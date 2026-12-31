@@ -2122,6 +2122,8 @@
     }
   ],
   "footerNote": "Invoice Scanner is an independent site run by its owner and is not affiliated with the brands and tools it names. It reads the invoice you give it and checks the arithmetic; it is not accounting, tax or legal advice.",
+  "contactEmail": "hello@invoicescanner.net",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Q6WFD56ML1",
     "clarity": "101f7nm66qw",
