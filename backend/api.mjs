@@ -570,7 +570,18 @@ async function handlePay(request, env, url, pathname) {
         metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId },
       });
       if (!coupon.ok || !coupon.data?.id) return json({ error: "checkout_unavailable" }, 502);
-      params.discounts = [{ coupon: coupon.data.id }];
+      // The intro is for first-time customers only: attach it through a
+      // promotion code restricted to a customer's first payment, so someone who
+      // cancels and buys again does not get the intro price twice.
+      const promoCode = `INTRO${orderId.replace(/[^A-Za-z0-9]/g, "").slice(-8).toUpperCase()}`;
+      const promo = await stripeRequest(env, "/promotion_codes", {
+        coupon: coupon.data.id,
+        code: promoCode,
+        restrictions: { first_time_transaction: true },
+        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId },
+      });
+      if (!promo.ok || !promo.data?.id) return json({ error: "checkout_unavailable" }, 502);
+      params.discounts = [{ promotion_code: promo.data.id }];
       delete params.allow_promotion_codes;
       params.subscription_data.metadata.offer_id = PRICING_ENTRY_OFFER_ID;
       await (env.DB
