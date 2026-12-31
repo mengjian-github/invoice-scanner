@@ -23,6 +23,7 @@
 :root {
   --ink-soft: #5a2a36;
   --accent-press: #6a0b23;
+  --link: #7a0d2a;
 }
 
 html {
@@ -38,7 +39,23 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+a.ss-primary,
+a.ss-secondary,
+a.ss-link,
+a.ss-nav-link,
+a.ss-skip,
+a.ss-brand,
+a.ss-card-link,
+.ss-footer-links a,
+.ss-footer-note a,
+a.inv-download,
+a.ss-cta {
+  text-decoration: none;
 }
 
 /* --- skip link ----------------------------------------------------------- */
@@ -83,7 +100,7 @@ a {
   border-bottom-color: var(--line-strong);
 }
 .ss-nav-link[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-press);
   border-bottom-color: var(--accent);
 }
 .ss-nav-link:focus-visible {
@@ -172,7 +189,7 @@ a {
   padding: 0 4px;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -227,6 +244,7 @@ a {
 }
 .ss-section {
   padding-block: clamp(28px, 4.5vw, 56px);
+  border: 0;
 }
 .ss-section h2 {
   font-family: var(--font-display);
@@ -266,14 +284,14 @@ a {
 .ss-items {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: clamp(18px, 2.4vw, 28px);
-  margin-top: 18px;
+  gap: clamp(22px, 2.8vw, 36px) clamp(24px, 3.2vw, 44px);
+  margin-top: 20px;
 }
 .ss-item {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-block);
-  padding: clamp(16px, 2vw, 22px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .ss-item p {
   margin: 0;
@@ -844,10 +862,34 @@ a {
 }
 .ss-legal .ss-section {
   padding-block: clamp(18px, 2.4vw, 28px);
-  border-top: 1px solid var(--line);
 }
-.ss-legal .ss-section:first-child {
-  border-top: 0;
+.ss-legal h2 {
+  font-size: var(--step-1);
+}
+
+/* --- chrome contrast and menu -------------------------------------------- */
+.ss-header-group > summary {
+  color: var(--text);
+  font-weight: 700;
+}
+.ss-header-menu {
+  box-shadow: none;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.ss-footer,
+footer.ss-footer {
+  background: var(--surface);
+  color: var(--text);
+}
+.ss-footer a,
+.ss-footer-note a,
+.ss-footer-note {
+  color: var(--text);
+}
+.ss-footer a {
+  color: var(--link);
 }
 
 /* --- phone --------------------------------------------------------------- */

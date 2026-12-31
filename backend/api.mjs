@@ -1,5 +1,7 @@
 // Site API: contact form, site events, batch workspace, Stripe payments.
-import { findTier, limitForTier, PAID_TIERS, PRICING_PLANS, entryOffer, tierPriceCents } from "./plans.mjs";
+import { findTier, PAID_TIERS, PRICING_PLANS, entryOffer, tierPriceCents } from "./plans.mjs";
+
+const PRICING_ENTRY_OFFER_ID = entryOffer().id;
 import { handleShipsiteAuth } from "../lib/shipsite-auth.mjs";
 
 const encoder = new TextEncoder();
@@ -466,7 +468,7 @@ async function handlePay(request, env, url, pathname) {
 
   if (pathname === "/api/pay/plan" && request.method === "GET") {
     return json({
-      plans: PRICING_PLANS.map((tier) => ({ ...tier, limit: limitForTier(tier.id) })),
+      plans: PRICING_PLANS,
       paidTiers: PAID_TIERS,
       entryOffer: entryOffer(),
     });
@@ -537,6 +539,7 @@ async function handlePay(request, env, url, pathname) {
       metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId },
       subscription_data: { metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId } },
     };
+    const regularCents = Math.round(Number(tier.price) * 100);
     if (configuredPrice) {
       params.line_items = [{ price: configuredPrice, quantity: 1 }];
     } else {
@@ -544,7 +547,7 @@ async function handlePay(request, env, url, pathname) {
         quantity: 1,
         price_data: {
           currency,
-          unit_amount: tier.introAmountCents || amountCents,
+          unit_amount: regularCents,
           recurring: { interval: tier.period === "year" ? "year" : "month", interval_count: 1 },
           product_data: {
             name: `Invoice Scanner ${tier.name}`,
@@ -553,10 +556,27 @@ async function handlePay(request, env, url, pathname) {
         },
       }];
     }
-    if (tier.introAmountCents && !configuredPrice) {
-      // first-period intro offer: applies once (Stripe duration=once coupon)
-      params.discounts = undefined;
-      params.subscription_data.metadata.offer_id = tier.offerId || "";
+    // First-period intro offer: the first invoice is discounted once via a
+    // single-use coupon; the subscription renews at the regular price.
+    const wantsIntro = tier.introPrice != null && Math.round(Number(tier.introPrice) * 100) < regularCents
+      && url.searchParams.get("offer") === PRICING_ENTRY_OFFER_ID;
+    if (wantsIntro) {
+      const introCents = Math.round(Number(tier.introPrice) * 100);
+      const coupon = await stripeRequest(env, "/coupons", {
+        duration: "once",
+        amount_off: regularCents - introCents,
+        currency,
+        name: `Invoice Scanner ${tier.name} first-month intro`,
+        metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId },
+      });
+      if (!coupon.ok || !coupon.data?.id) return json({ error: "checkout_unavailable" }, 502);
+      params.discounts = [{ coupon: coupon.data.id }];
+      delete params.allow_promotion_codes;
+      params.subscription_data.metadata.offer_id = PRICING_ENTRY_OFFER_ID;
+      await (env.DB
+        ? env.DB.prepare("UPDATE shipsite_orders SET amount_cents=?, offer_id=?, updated_at=? WHERE id=?")
+            .bind(introCents, PRICING_ENTRY_OFFER_ID, new Date().toISOString(), orderId).run().catch(() => {})
+        : Promise.resolve());
     }
     const created = await stripeRequest(env, "/checkout/sessions", params);
     if (!created.ok || !created.data?.url) return json({ error: "checkout_unavailable", detail: created.data?.error?.message || null }, 502);

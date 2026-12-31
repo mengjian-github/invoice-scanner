@@ -20,10 +20,10 @@ export function ContactPage() {
         </div>
       </section>
       <section className="ss-section ss-contact" id="contact-form">
-        <div className="ss-contact-grid">
+        <article className="ss-contact-grid">
           <div className="ss-contact-intro">
             {content.sections?.map((section, i) => (
-              <div key={section.id ?? i} className="ss-contact-block">
+              <div key={section.id ?? i} id={section.id} className="ss-contact-block">
                 {section.title ? <h2>{section.title}</h2> : null}
                 {section.body ? <p>{inline(section.body, `c${i}`)}</p> : null}
                 {section.items && section.items.length > 0 ? (
@@ -44,7 +44,7 @@ export function ContactPage() {
             <h2>Send a message</h2>
             <ContactForm />
           </div>
-        </div>
+        </article>
       </section>
     </SiteShell>
   );

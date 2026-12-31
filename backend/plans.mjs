@@ -94,6 +94,30 @@ export function paidTiers() {
   return PRICING.tiers.filter((tier) => tier.price > 0);
 }
 
+export const PRICING_PLANS = PRICING.tiers;
+export const PAID_TIERS = PRICING.tiers.filter((tier) => tier.price > 0);
+
+// The entry offer lives in the pricing contract; never type a price elsewhere.
+export function entryOffer() {
+  const tier = findTier(PRICING.entryOffer.tierId);
+  const intro = tier?.introPrice ?? tier?.price ?? 0;
+  const regular = tier?.price ?? 0;
+  return {
+    id: PRICING.entryOffer.id,
+    tierId: PRICING.entryOffer.tierId,
+    label: PRICING.entryOffer.label,
+    button: `Start Pro for $${intro}`,
+    terms: `$${intro} first month, then $${regular}/month. Cancel anytime.`,
+    href: `/api/pay/checkout?plan=${encodeURIComponent(PRICING.entryOffer.tierId)}&offer=${encodeURIComponent(PRICING.entryOffer.id)}`,
+  };
+}
+
+// First charge in cents for a tier (intro price when the tier carries one).
+export function tierPriceCents(tier) {
+  const amount = tier && tier.introPrice != null ? tier.introPrice : tier?.price ?? 0;
+  return Math.round(Number(amount) * 100);
+}
+
 export function limitForTier(id, key) {
   const tier = findTier(id) || findTier("free");
   return Number(tier?.limits?.[key] ?? 0);

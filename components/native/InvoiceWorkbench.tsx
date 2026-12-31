@@ -367,6 +367,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
             type="button"
             className="ss-primary inv-run"
             data-tool-run=""
+            data-jtbd-action=""
             aria-disabled={!hasInput ? "true" : undefined}
             aria-busy={state === "working" ? "true" : undefined}
             onClick={() => {

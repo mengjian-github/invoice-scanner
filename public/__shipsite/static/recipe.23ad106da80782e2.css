@@ -1,0 +1,40 @@
+:root{
+  --background:#F392A6;
+  --surface:#FFFBF4;
+  --surface-alt:#FBE7EA;
+  --surface-press:#F6DDE2;
+  --text:#2B1319;
+  --accent:#9C1236;
+  --on-accent:#FFFFFF;
+  --secondary:#F6D75A;
+  --line:#8A6A72;
+  --line-strong:#6E4750;
+  --flag:#F9E39B;
+  --flag-ink:#3A2408;
+  --radius:2px;
+  --radius-block:4px;
+  --rule:4px;
+  --font-display:"Besley",Georgia,"Times New Roman",serif;
+  --font-body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --float-shadow:0 8px 24px rgba(43,19,25,.18);
+}
+html{background:#F392A6;color:#2B1319;font-family:var(--font-body);line-height:1.6;-webkit-text-size-adjust:100%;}
+body{background:#F392A6;color:#2B1319;font-family:var(--font-body);font-size:17px;line-height:1.6;font-variant-numeric:tabular-nums;}
+h1,h2,h3,.ss-brand span{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;}
+::selection{background:#9C1236;color:#FFFBF4;}
+.ss-primary{background:#9C1236;color:#FFFFFF;border:2px solid #9C1236;border-radius:2px;min-height:52px;font-weight:700;}
+.ss-primary:hover{background:#7F0E2B;border-color:#7F0E2B;}
+.ss-primary:active{background:#6A0B23;border-color:#6A0B23;}
+.ss-primary:focus-visible{outline:3px solid #2B1319;outline-offset:2px;}
+.ss-primary[aria-disabled="true"]{background:#9E5B6B;border-color:#9E5B6B;color:#FFF8F5;cursor:not-allowed;}
+.ss-secondary{background:#FFFBF4;color:#2B1319;border:2px solid #2B1319;border-radius:2px;min-height:46px;}
+.ss-secondary:hover{background:#FBE7EA;border-color:#9C1236;}
+.ss-secondary:focus-visible{outline:3px solid #2B1319;outline-offset:2px;}
+.ss-field-control{background:#FFFBF4;color:#2B1319;border:2px solid #8A6A72;border-radius:2px;}
+.ss-field-control:hover{border-color:#6E4750;}
+.ss-field-control:focus-visible{outline:3px solid #9C1236;outline-offset:1px;border-color:#9C1236;}
+.ss-drop{border:2px dashed #8A6A72;border-radius:2px;background:#FBE7EA;}
+.ss-drop:hover,.ss-drop[data-drag]{border-color:#9C1236;background:#F6DDE2;}
+.flag{background:#F9E39B;color:#3A2408;border-radius:2px;padding:2px 8px;}
+.double-rule{border-bottom:var(--rule) solid #9C1236;box-shadow:0 calc(var(--rule) + 3px) 0 0 #9C1236;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}

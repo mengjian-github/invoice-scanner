@@ -21,7 +21,7 @@ export function PricingPage() {
       <section className="ss-page-head">
         <div className="ss-section-inner">
           <h1>{content.h1 ?? "Invoice Scanner pricing"}</h1>
-          {content.heroText ? <p className="ss-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="ss-lede">{renderCopy(content.heroText)}</p> : null}
         </div>
       </section>
       <section className="ss-section" id="plans">
@@ -37,7 +37,7 @@ export function PricingPage() {
             {comparison.title ? <h2>{comparison.title}</h2> : null}
             {comparison.body ? <p className="ss-lede">{comparison.body}</p> : null}
             {comparison.table ? (
-              <div className="ss-scroll">
+              <div className="ss-scroll" tabIndex={0}>
                 <table className="ss-table">
                   {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
                   <thead>
@@ -72,4 +72,22 @@ export function PricingPage() {
       </section>
     </SiteShell>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

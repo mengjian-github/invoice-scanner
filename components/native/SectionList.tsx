@@ -49,7 +49,7 @@ export function SectionTable({ table }: { table: NonNullable<ContentSection["tab
   const columns = table.columns ?? [];
   const rows = table.rows ?? [];
   return (
-    <div className="ss-scroll">
+    <div className="ss-scroll" tabIndex={0}>
       <table className="ss-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         {columns.length > 0 ? (
@@ -81,7 +81,7 @@ export function SectionBody({ section, index }: { section: ContentSection; index
   const items = section.items ?? [];
   const steps = section.steps ?? [];
   return (
-    <section className="ss-section" id={section.id ? `s-${section.id}` : undefined}>
+    <section className="ss-section" id={section.id}>
       <div className="ss-section-inner">
         {section.title ? <h2>{section.title}</h2> : null}
         {section.body ? <p className="ss-lede">{inline(section.body, `s${index}`)}</p> : null}
@@ -118,18 +118,18 @@ export function SectionBody({ section, index }: { section: ContentSection; index
 
 export function SectionList({ sections }: { sections: ContentSection[] }) {
   return (
-    <>
+    <article className="ss-article">
       {sections.map((section, index) => (
         <SectionBody key={section.id ?? index} section={section} index={index} />
       ))}
-    </>
+    </article>
   );
 }
 
 export function FaqList({ faq, title }: { faq: FaqEntry[]; title?: string }) {
   if (!faq || faq.length === 0) return null;
   return (
-    <section className="ss-section ss-faq" id="s-faq">
+    <section className="ss-section ss-faq" id="faq">
       <div className="ss-section-inner">
         {title ? <h2>{title}</h2> : null}
         <div className="ss-faq-list">
