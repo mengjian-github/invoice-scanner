@@ -1,0 +1,16 @@
+{
+  "name": "Invoice Scanner",
+  "short_name": "Invoice Scanner",
+  "description": "Scan a PDF, JPG or PNG invoice in your browser. Edit vendor, invoice number, tax, total and line items, check the totals, download CSV. No upload, no signup.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f392a6",
+  "theme_color": "#f392a6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

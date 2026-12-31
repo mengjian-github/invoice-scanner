@@ -1,0 +1,40 @@
+{
+  "title": "Invoice Scanner refund and cancellation policy",
+  "description": "How to cancel a paid plan, when a refund is issued, and how to ask for one. The plan stays active to the end of the period you paid for.",
+  "h1": "Invoice Scanner refund and cancellation policy",
+  "heroText": "A paid plan can be cancelled at any time, and a charge can be refunded within 14 days. This page says exactly how.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling",
+      "body": "Cancel from your account and the plan stays active until the end of the period you already paid for. No renewal charge is made after that date."
+    },
+    {
+      "id": "refund",
+      "title": "Refunds",
+      "body": "A monthly or yearly charge can be refunded within 14 days of the date it was taken. A charge taken after you cancelled, or taken twice, is refunded in full.",
+      "items": [
+        {
+          "title": "Within 14 days",
+          "body": "A full refund of the charge you made. Write through the message form with the email on the account and the date of the charge."
+        },
+        {
+          "title": "After 14 days",
+          "body": "Cancel to stop the next charge; the current period is not refunded unless the charge was made in error."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send the request through the [message form on the contact page](/contact/) with the email address on the account and the date of the charge. A refund is issued to the original payment method."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Invoice Scanner refund and cancellation policy",
+    "url": "https://invoicescanner.net/refund/"
+  }
+}

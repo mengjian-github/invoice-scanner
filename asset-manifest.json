@@ -1,0 +1,29 @@
+{
+  "available": [
+    "/images/month-end-invoice-pile.png",
+    "/images/vision-manifest.json",
+    "/images/entities/vendor.svg",
+    "/images/entities/invoice-number.svg",
+    "/images/entities/invoice-date.svg",
+    "/images/entities/due-date.svg",
+    "/images/entities/currency.svg",
+    "/images/entities/subtotal.svg",
+    "/images/entities/tax.svg",
+    "/images/entities/total.svg",
+    "/images/entities/line-description.svg",
+    "/images/entities/line-quantity.svg",
+    "/images/entities/line-unit-price.svg",
+    "/images/entities/line-amount.svg",
+    "/images/entities/text-pdf.svg",
+    "/images/entities/scanned-pdf.svg",
+    "/images/entities/phone-photo.svg",
+    "/images/entities/handwritten.svg",
+    "/images/entities/price-monthly.svg",
+    "/images/entities/price-yearly.svg",
+    "/images/entities/invoices-per-batch.svg",
+    "/images/entities/batch-invoices-per-month.svg",
+    "/images/entities/duplicate-invoice-checks-per-month.svg",
+    "/images/entities/merged-excel-exports-per-month.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Invoice Scanner terms of use: what the tool does and does not do",
+  "description": "The terms for using Invoice Scanner: independent site, no affiliation, results are a reading of the document and not accounting or tax advice.",
+  "h1": "Invoice Scanner terms of use",
+  "heroText": "Invoice Scanner is a reading tool for invoices: it extracts fields and exports them. Using it means you accept these terms.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What this service is",
+      "body": "Invoice Scanner extracts vendor, invoice number, dates, currency, tax and totals from an invoice you supply and exports them. It does not file tax returns, reconcile accounts or issue invoices."
+    },
+    {
+      "id": "independent",
+      "title": "An independent site",
+      "body": "Invoice Scanner is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any accounting software, payment provider or software vendor it mentions."
+    },
+    {
+      "id": "your-responsibility",
+      "title": "Check the result before you use it",
+      "body": "The extraction is a reading of the document, and a photographed or scanned page can be misread. Verify the subtotal, the tax amount and the total against the original before you book, pay or file anything from the exported CSV."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The tool is provided as is. The owner is not liable for a loss that comes from an unverified extracted field, a missed duplicate invoice or a decision taken on exported data."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Invoice Scanner terms of use",
+    "url": "https://invoicescanner.net/terms/"
+  }
+}

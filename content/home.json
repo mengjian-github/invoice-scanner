@@ -1,0 +1,384 @@
+{
+  "title": "Invoice Scanner — Free Invoice to CSV, No Upload or Signup",
+  "description": "Scan a PDF, JPG or PNG invoice in your browser. Edit vendor, invoice number, tax, total and line items, check the totals, download CSV. No upload, no signup.",
+  "h1": "Invoice Scanner: scan one invoice into a checked CSV",
+  "heroText": "Drop a PDF, a photo or a scanned page into the invoice scanner above, or start with the built-in test invoice. It reads the vendor, invoice number, dates, currency, subtotal, tax, total and line items, flags anything it is unsure of, checks that subtotal plus tax equals the total, and lets you download the checked fields as CSV. Free, no sign-up, and the file is read in your browser instead of uploaded.",
+  "ctas": [
+    {
+      "label": "Scan my invoice",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the CSV columns",
+      "href": "/invoice-to-csv/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "scanner",
+      "title": "What the scanner gives you",
+      "body": "One workspace, one invoice: the document sits on one side and the fields the invoice scanner read sit on the other, so you correct a value while looking at the line it came from. Nothing is filed, nothing is queued.",
+      "items": [
+        {
+          "title": "Your own PDF",
+          "body": "A text-based PDF is read from its text layer, so the printed value of the vendor name and total amount is the invoice scanner's own reading, not a guess from pixels."
+        },
+        {
+          "title": "A JPG or PNG",
+          "body": "A phone photo or a flatbed scan goes through optical character recognition in the browser. Each field carries a confidence flag, and the ones that need a second look are marked."
+        },
+        {
+          "title": "The built-in test invoice",
+          "body": "A sample is one button, never a stand-in for your file. The invoice scanner shows what a finished extraction looks like before you commit."
+        },
+        {
+          "title": "A quick way to break it",
+          "body": "Every failure state tells you the way out: a scanned PDF with no text is routed through the same image path as a photo, a damaged file is asked for again after a fresh download from your supplier's portal, and a format outside PDF, JPG and PNG is named as unsupported rather than silently retried."
+        },
+        {
+          "title": "Before you drop the page",
+          "body": "A flat page and even light beat a tilt, so hold the phone square to the sheet and use the PDF your supplier emailed if you have it. No scanner, no extra software, no second app to open."
+        },
+        {
+          "title": "Working on more than one document",
+          "body": "One invoice at a time is the free path. A batch of files, the duplicate check across them and one merged spreadsheet belong to the paid plans described further down."
+        },
+        {
+          "title": "Where you keep the result",
+          "body": "The download lands in your usual folder and opens in any spreadsheet program. Nothing is stored here to log back into and nothing is emailed to you, so save the file when the page still has it, or press the button again while the tab is open."
+        },
+        {
+          "title": "What the page will not do",
+          "body": "It does not post an invoice for approval, match it to a purchase order, or keep a ledger. It reads one document, checks the arithmetic and hands you the rows."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "One invoice, from drop to CSV",
+      "body": "A three-line supplier invoice from a design studio, with a subtotal of $1,180.00, tax of $60.00 and a total of $1,240.00. Here is the run an invoice scanner does in the order you would do it.",
+      "steps": [
+        {
+          "title": "Drop the file",
+          "body": "The PDF goes in the upload area. It has a text layer, so the read takes a moment and comes back with the values already filled."
+        },
+        {
+          "title": "Read the two panels side by side",
+          "body": "The preview highlights the vendor name, the invoice number and the total. You check the due date, which the invoice scanner could not find, and type it in."
+        },
+        {
+          "title": "Follow the flag to its line",
+          "body": "A field is flagged when its confidence is low or its value is empty. Moving to a flagged field scrolls the preview to the line it came from, so nothing is corrected blind."
+        },
+        {
+          "title": "Check the arithmetic",
+          "body": "The check compares the sum of the line items and the stated subtotal against the tax and total. It reports matching, or the gap in currency."
+        },
+        {
+          "title": "Export the rows",
+          "body": "The file you get carries the fields you confirmed, not the raw guess. One header row, then one row per line item, and the quoted description fields keep their commas."
+        },
+        {
+          "title": "Read the exported rows back",
+          "body": "The header runs vendor, invoice_number, invoice_date, due_date, currency, subtotal, tax, total, description, quantity, unit_price, amount. For this invoice there are three data rows, one per line, repeated totals on each so a pivot table needs no lookup."
+        },
+        {
+          "title": "A photo invoice that needs more work",
+          "body": "The same job from a phone picture loses the due date and reads one line's unit price as text. Both come back flagged, the gap lands at $12.50, and the line it points at carries a missing quantity rather than a guessed one."
+        },
+        {
+          "title": "Troubleshooting: nothing came back",
+          "body": "If the page stays blank, the file is usually a scan saved as a PDF with no text layer, so the image path takes over; if it still fails, check the page is upright and shot under even light. A refusal for format means the file is not one of the three accepted types."
+        },
+        {
+          "title": "Where the first run usually goes wrong",
+          "body": "On this invoice the vendor name came back as two lines and the tax line carried a trailing asterisk. Merging the name and removing the mark are one edit each on this page, and one clean row in the file."
+        }
+      ]
+    },
+    {
+      "id": "extracted-fields",
+      "title": "What comes back",
+      "body": "The scanner returns the eight values that make an invoice payable, in a fixed order, so the same layout applies to every vendor.",
+      "items": [
+        {
+          "title": "Vendor name and invoice number",
+          "body": "The supplier as printed, plus the identifier the vendor uses to chase payment. Both are editable because these are the two fields a lookup depends on. A name wrapping over two lines and a zero read as the letter O are the usual fixes."
+        },
+        {
+          "title": "Invoice date and due date",
+          "body": "Dates come back in ISO format, so a spreadsheet never reads 04/05 as May. A due date that is not printed stays empty and is flagged, not guessed."
+        },
+        {
+          "title": "Currency, subtotal, tax and total",
+          "body": "The currency code is carried beside each amount, so a bare dollar sign is not taken for US dollars on a Canadian bill. The tax amount stays separate from the subtotal so the two can post to different accounts."
+        },
+        {
+          "title": "Line items",
+          "body": "One row per line, with description, quantity, unit price and line amount. A line the invoice scanner could not parse stays empty rather than blending into the line above."
+        },
+        {
+          "title": "Partial amounts and discounts",
+          "body": "A discount line or a partial deposit keeps its own row when the invoice prints it that way, so the exported total still adds up to the figure on the page."
+        },
+        {
+          "title": "Where the reader gets its defaults",
+          "body": "A label reading VAT, GST or HST is still carried in the tax column rather than being split into a second field, because the amount is what posts. Odd shapes outside these fields stay out of the file."
+        },
+        {
+          "title": "What the field names mean",
+          "body": "The header labels match the column map on the [invoice to CSV](/invoice-to-csv/) page exactly, so a saved spreadsheet template keeps working between vendors."
+        }
+      ]
+    },
+    {
+      "id": "totals-check",
+      "title": "The check that earns the review",
+      "body": "Arithmetic is cheap to do and catches the mistakes a person makes at 11pm: a line dropped in the middle, a tax rate applied to the wrong subtotal, a total that disagrees with its own lines. An invoice scanner that skips this step is only half done.",
+      "items": [
+        {
+          "title": "Subtotal plus tax must equal total",
+          "body": "One line of output says matching, or the exact gap. A mismatch is not an error state; it is a flag that sends you back to the lines that do not add up."
+        },
+        {
+          "title": "Line items should sum to subtotal",
+          "body": "When the printed lines do not sum to the printed subtotal, the difference is shown so you can find the missing row instead of trusting the file. A third line left off the bottom shows up as its own amount."
+        },
+        {
+          "title": "When the gap is real money",
+          "body": "A subtotal of $1,180 with tax at 5% gives $59.00, not the $62.00 printed on a total of $1,242. The $3 gap is reported in the invoice currency, so you decide whether the vendor typed the rate or the figure."
+        },
+        {
+          "title": "A flagged total is still exportable",
+          "body": "You can download anyway. The file carries your confirmation, so a flagged and unchecked value is never passed off as checked."
+        },
+        {
+          "title": "What a mismatch usually means",
+          "body": "Three causes cover most of them: tax taken on a base that already includes tax, a line that belongs to the next page, and a total typed by hand rather than computed. The size of the gap tells you which to look for."
+        },
+        {
+          "title": "Round a unit price before you trust the line",
+          "body": "A line of six units at $4.35 with the amount printed as $26.10 will not sum if the scanner read the rate as $4.34. Correcting the unit price fixes both the line and the check."
+        },
+        {
+          "title": "What the check cannot tell you",
+          "body": "It confirms the invoice adds up, not that the amount was agreed. Matching a total against a purchase order or a bank payment is still a job for your ledger."
+        }
+      ]
+    },
+    {
+      "id": "how-it-reads",
+      "title": "Where the work happens",
+      "body": "The file never leaves your device. Reading, checking and the download all run in the browser tab you opened, so local processing is the default rather than an option to find in an invoice scanner.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "There is no upload endpoint to send a supplier invoice to. This site holds no copy of your document and no way to retrieve one later."
+        },
+        {
+          "title": "Cleared when the tab closes",
+          "body": "The document and the fields it produced live in the tab's memory. Close it and they are gone; there is no session to sign out of."
+        },
+        {
+          "title": "When the reader struggles",
+          "body": "Very large scans and noisy photos read worse than a clean text-based PDF, and the flag on each field is how the page tells you which of the two happened. Where it fails, the field stays open for you."
+        },
+        {
+          "title": "Why the flags matter more than the score",
+          "body": "No reader gets every invoice right, so the useful signal is where it is unsure rather than a blanket accuracy number. The [invoice OCR](/invoice-ocr/) page sets out what the reader does with a low-confidence line and the cases it still fails on."
+        },
+        {
+          "title": "A stronger model behind a paid plan",
+          "body": "The free reader is what every visitor gets on this page. A heavier engine for the hardest scans runs with the paid plans, and the flag comes from the reader that actually ran."
+        },
+        {
+          "title": "Charged by the cloud instead",
+          "body": "The other popular [invoice scanner](https://invoicescan.eu/) page and the [AI invoice OCR tool](https://rillion.com/) ask for the file first, and their paid tiers charge by the document. DocuClipper's pricing opens at $29 a month for 60 pages and Gennai's Starter tier lists 75 pages at $12 a month; both were read on 30 Dec 2026."
+        }
+      ]
+    },
+    {
+      "id": "batch-and-duplicates",
+      "title": "When you have a stack, not a sheet",
+      "body": "Single invoices stay free with no count limit. Paid plans exist for the month-end pile: batch extraction, duplicate invoice detection and one merged export.",
+      "items": [
+        {
+          "title": "Pro — $9 a month, or $85 a year",
+          "body": "250 invoices a month, batches of up to 50 files, 250 duplicate checks and 250 merged Excel exports. New customers pay $4 for the first month, then $9/month."
+        },
+        {
+          "title": "Studio — $19 a month, or $180 a year",
+          "body": "1,000 invoices a month, batches of up to 100 files, 1,000 duplicate checks and 1,000 merged Excel exports, for a bookkeeper or a busier office."
+        },
+        {
+          "title": "Both plans on the same engine",
+          "body": "Batch work uses the same browser-based reader as the free single invoice. The paid plans buy volume and the merge, not a different engine."
+        },
+        {
+          "title": "How a stack is handed back",
+          "body": "A drop of fifty files comes back as one table with a row per invoice and a column that names the source file, so a line you disagree with can be traced to the sheet it came from. One bad file in the stack is flagged rather than failing the whole run."
+        },
+        {
+          "title": "When to move up a plan",
+          "body": "Reach the monthly count or hit a batch ceiling and the next tier is the one that lifts it. Nothing is charged until you pick a plan, and the free single invoice keeps working either way."
+        },
+        {
+          "title": "How duplicate detection scores a pair",
+          "body": "Two files match on vendor name and invoice number first, then on the total amount and date when the number is missing or is typed differently. A pair is shown as a candidate for you to confirm, never deleted."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask before they start",
+      "body": "The questions below are the ones the sections above do not answer. Short answers first."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the invoice scanner really free, and is there a limit on the free tier?",
+      "answer": "Yes, the single-invoice workspace is free with no sign-up and no per-invoice counter. Free covers one invoice at a time, start to finish: read, correct, check the totals, download CSV. Paid plans sell volume for batches; check the plans section for the counts."
+    },
+    {
+      "question": "Does my invoice get uploaded anywhere?",
+      "answer": "No. The PDF, JPG or PNG is read in your browser tab: text-layer PDFs by direct parsing, images by optical character recognition. Reading, the totals check and the CSV download all happen on your device, and nothing is sent to this site."
+    },
+    {
+      "question": "Which file types can I scan?",
+      "answer": "PDF, JPG and PNG. A text-based PDF is read from its embedded text layer; a photo or a scanned page goes through browser OCR. Formats outside those three are rejected with a plain message rather than passed to a reader that would fail on them."
+    },
+    {
+      "question": "What happens when the scanner cannot read a field?",
+      "answer": "It flags the field instead of guessing: an empty due date, a low-confidence total or a vendor name split across lines all show a flag, and the preview points at the line it came from. You can correct it or leave it empty before export."
+    },
+    {
+      "question": "Can it read a scanned invoice that has no text layer?",
+      "answer": "Yes, that is what the image path is for: the page is treated as an image and run through OCR in the browser, with a confidence flag per field. A text-based PDF skips that step because its text is already there to read."
+    },
+    {
+      "question": "What does the totals check actually compare?",
+      "answer": "It checks that the line items add up to the subtotal and that subtotal plus tax equals the total. If the figures disagree, it shows the gap in the invoice currency and flags the result rather than blocking the export."
+    },
+    {
+      "question": "What do I get in the CSV?",
+      "answer": "A fixed set of columns: vendor name, invoice number, invoice date, due date, currency, subtotal, tax, total, then one row per line item with description, quantity, unit price and amount. The full column map is on the [invoice to CSV](/invoice-to-csv/) page."
+    },
+    {
+      "question": "Is there a plan for a batch of invoices?",
+      "answer": "Yes. Pro and Studio add batch extraction, duplicate invoice detection and a merged Excel export, each plan with its own monthly invoice count and batch size. The plans section above lists the prices and limits; [pricing](/pricing/) compares them side by side."
+    },
+    {
+      "question": "Who runs Invoice Scanner?",
+      "answer": "Invoice Scanner is an independent site run by its owner. It is not affiliated with the brands and tools it names, and its copies are not endorsed by them."
+    },
+    {
+      "question": "Can I reach someone about a wrong result or a missing feature?",
+      "answer": "Write through the form on the [contact](/contact/) page and include the input and the result you expected. A description of the document is enough; you never need to send the document itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Invoice Scanner",
+        "url": "https://invoicescanner.net/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern desktop browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free single-invoice extraction to CSV, no sign-up"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the invoice scanner really free, and is there a limit on the free tier?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the single-invoice workspace is free with no sign-up and no per-invoice counter. Free covers one invoice at a time, start to finish: read, correct, check the totals, download CSV. Paid plans sell volume for batches; check the plans section for the counts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my invoice get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The PDF, JPG or PNG is read in your browser tab: text-layer PDFs by direct parsing, images by optical character recognition. Reading, the totals check and the CSV download all happen on your device, and nothing is sent to this site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file types can I scan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PDF, JPG and PNG. A text-based PDF is read from its embedded text layer; a photo or a scanned page goes through browser OCR. Formats outside those three are rejected with a plain message rather than passed to a reader that would fail on them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when the scanner cannot read a field?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It flags the field instead of guessing: an empty due date, a low-confidence total or a vendor name split across lines all show a flag, and the preview points at the line it came from. You can correct it or leave it empty before export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it read a scanned invoice that has no text layer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, that is what the image path is for: the page is treated as an image and run through OCR in the browser, with a confidence flag per field. A text-based PDF skips that step because its text is already there to read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the totals check actually compare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It checks that the line items add up to the subtotal and that subtotal plus tax equals the total. If the figures disagree, it shows the gap in the invoice currency and flags the result rather than blocking the export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I get in the CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A fixed set of columns: vendor name, invoice number, invoice date, due date, currency, subtotal, tax, total, then one row per line item with description, quantity, unit price and amount. The full column map is on the invoice to CSV page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a plan for a batch of invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pro and Studio add batch extraction, duplicate invoice detection and a merged Excel export, each plan with its own monthly invoice count and batch size. The plans section above lists the prices and limits; the pricing page compares them side by side."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs Invoice Scanner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invoice Scanner is an independent site run by its owner. It is not affiliated with the brands and tools it names, and its copies are not endorsed by them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reach someone about a wrong result or a missing feature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the form on the contact page and include the input and the result you expected. A description of the document is enough; you never need to send the document itself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "title": "Invoice Scanner pricing: free single invoice, Pro and Studio plans",
+  "description": "Free single-invoice extraction with no account. Pro and Studio add batch invoices, duplicate checks and merged Excel exports, billed monthly or yearly.",
+  "h1": "Invoice Scanner pricing",
+  "heroText": "The free option covers one invoice at a time, edited in your browser, so you can check the result before paying for anything. Pro and Studio exist for people who run a stack of invoices every month and want the batch, duplicate and merged-export work done in one pass.",
+  "ctas": [
+    {
+      "label": "Scan one invoice free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Each plan carries its own limits, and the yearly price is shown beside the monthly one on every paid plan.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "One invoice at a time, read and edited in your browser, exported as a CSV. No account and no signup."
+        },
+        {
+          "title": "Pro — $4 first month, then $9/month, or $85 a year",
+          "body": "250 batch invoices a month, batches up to 50 files, 250 duplicate checks and 250 merged Excel exports a month. Yearly billing makes the same allowance $85 a year, a saving of about 21% on the monthly plan."
+        },
+        {
+          "title": "Studio — $19/month, or $180 a year",
+          "body": "1000 batch invoices a month, batches up to 100 files, 1000 duplicate checks and 1000 merged Excel exports a month. Yearly billing makes the same allowance $180 a year, a saving of about 21% on the monthly plan."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Only the differences are listed here.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price, monthly",
+              "$0",
+              "$9/month, first month $4",
+              "$19/month"
+            ]
+          },
+          {
+            "cells": [
+              "Price, yearly",
+              "—",
+              "$85 a year",
+              "$180 a year"
+            ]
+          },
+          {
+            "cells": [
+              "Invoices per batch",
+              "1 at a time",
+              "up to 50 files",
+              "up to 100 files"
+            ]
+          },
+          {
+            "cells": [
+              "Batch invoices per month",
+              "—",
+              "250",
+              "1000"
+            ]
+          },
+          {
+            "cells": [
+              "Duplicate invoice checks per month",
+              "—",
+              "250",
+              "1000"
+            ]
+          },
+          {
+            "cells": [
+              "Merged Excel exports per month",
+              "—",
+              "250",
+              "1000"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers to the questions people ask before they buy. Cancelling and refunds are set out in full on the refund and cancellation page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What am I charged at checkout?",
+      "answer": "You pay for the period you choose when you check out: Pro is $9 a month or $85 a year, and new customers pay $4 for the first month. Studio is $19 a month or $180 a year. A yearly plan is charged once for the whole year."
+    },
+    {
+      "question": "When does the next charge happen?",
+      "answer": "A monthly plan renews each month on the date you first paid, and a yearly plan renews once a year. Cancel before the renewal date and no further charge is made."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "A plan charged in error is refunded in full. For a request within 14 days of the charge, use the message form on the contact page with the email address on the account."
+    },
+    {
+      "question": "Does the free option expire?",
+      "answer": "No. The free option takes one invoice at a time, edited and exported in your browser, and it needs no account. The paid plans add batch invoices, duplicate checks and merged Excel exports."
+    },
+    {
+      "question": "Do the plans cover more than one company?",
+      "answer": "Yes. One plan covers the invoices you process, whatever company they came from. The limits are on invoices, duplicate checks and exports, not on how many suppliers appear on them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Invoice Scanner pricing",
+    "url": "https://invoicescanner.net/pricing/",
+    "description": "Plans, limits and billing for Invoice Scanner.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Invoice Scanner",
+          "item": "https://invoicescanner.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pricing",
+          "item": "https://invoicescanner.net/pricing/"
+        }
+      ]
+    },
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "Invoice Scanner",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://invoicescanner.net/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "One invoice at a time, exported as CSV."
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "9",
+          "priceCurrency": "USD",
+          "description": "250 batch invoices a month, batches up to 50 files."
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio",
+          "price": "19",
+          "priceCurrency": "USD",
+          "description": "1000 batch invoices a month, batches up to 100 files."
+        }
+      ]
+    },
+    "hasPart": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What am I charged at checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You pay for the period you choose when you check out: Pro is $9 a month or $85 a year, and new customers pay $4 for the first month. Studio is $19 a month or $180 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get a refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A plan charged in error is refunded in full. For a request within 14 days of the charge, use the message form on the contact page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free option expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The free option takes one invoice at a time, edited and exported in your browser, and it needs no account."
+          }
+        }
+      ]
+    }
+  }
+}

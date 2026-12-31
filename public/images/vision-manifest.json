@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T06:42:01.363Z",
+  "assets": {
+    "/images/month-end-invoice-pile.png": {
+      "path": "/images/month-end-invoice-pile.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A white desk with a fanned stack of invoices and orange receipts, pens, a pencil, sticky notes, a phone, and blue folders.",
+      "subjectTags": [
+        "invoices",
+        "receipts",
+        "paperwork",
+        "desk",
+        "office",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-31T06:42:01.363Z",
+      "sourceEtag": "9a0329503eecba5ddbbda69d0d871283"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-31T06:42:01.363Z"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "title": "Invoice OCR: How It Reads a Scanned Invoice, and Where It Fails",
+  "description": "How invoice OCR reads scanned and photographed invoices, which fields fail most often, how confidence flags work, and how to test it on your own invoice in the browser.",
+  "h1": "Invoice OCR: how it reads a scanned invoice and where it fails",
+  "heroText": "Invoice OCR is the step that turns a photographed or scanned invoice into text a program can read. This page explains how that reading works, which fields survive it and which do not, and lets you run your own invoice through the reader above to see the confidence flag on every field before you trust a single number.",
+  "ctas": [
+    {
+      "label": "Read my invoice",
+      "href": "#read",
+      "primary": true
+    },
+    {
+      "label": "See the free CSV converter",
+      "href": "/invoice-to-csv/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-invoice-ocr",
+      "title": "What invoice OCR actually does",
+      "body": "Optical character recognition converts pixels into characters. On an invoice it is only the first of three jobs, and it is the one that fails most quietly. Invoice OCR is the whole of that reading, not just the character step.",
+      "items": [
+        {
+          "title": "Find the text",
+          "body": "The engine locates lines and words on a page image and gives each one a string of characters. [NIST research on machine-print recognition](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=151348) found that degrading image quality alone pushed character error rates from about 1% to as high as 74%, so the scan decides how much of an invoice OCR pass gets right."
+        },
+        {
+          "title": "Find the fields",
+          "body": "The recognised strings are matched to labels — vendor name, invoice number, currency code, dates, due date, subtotal, tax amount, total amount — and to the line items table. Labels differ between suppliers, so this step leans on layout instead of one fixed template. When a total sits inside a dense block of terms and signature text, the reader rarely finds the right figure on the first pass."
+        },
+        {
+          "title": "Find the errors",
+          "body": "The last job is the one most tools skip on screen: marking which values the reader is unsure of, and whether subtotal plus tax equals the total. That sum is arithmetic and does not depend on the reader at all, which makes it the quickest way to tell a good extraction from a confident-looking wrong one."
+        },
+        {
+          "title": "What the reader is not",
+          "body": "It is not a database lookup and it is not a lookup keyed on a supplier's template. Two invoices from the same supplier, printed after a layout change or photographed at different angles, can arrive with fields in different places, so an invoice OCR reader gives you something mostly right that still needs a look, never something you can skip reviewing."
+        }
+      ]
+    },
+    {
+      "id": "how-ocr-reads",
+      "title": "How the reader gets from pixels to fields",
+      "body": "Invoice OCR has to rebuild the structure of an invoice from marks on a page image: a scanner or phone camera produces a picture, and the reader works out what the characters and their positions mean. Seven things decide how well it manages, and each one you control before anything runs.",
+      "steps": [
+        {
+          "title": "Resolution and contrast",
+          "body": "Character height is the biggest factor. A pin-sharp 300 dpi scan reads cleanly; a phone photo taken at an angle, in shadow, with the page curving away, gives the engine far less to work with. Flatten the page, fill the frame and avoid a dark background under the paper."
+        },
+        {
+          "title": "Table lines and layout",
+          "body": "Invoice line items sit in ruled tables, and rules are the enemy of character recognition: a vertical border can be read as a 1 or a pipe, and a shaded header row can vanish. Thin rules with white space between columns read best, and a screenshot of the same invoice usually beats a photo."
+        },
+        {
+          "title": "Printed against handwritten",
+          "body": "Machine-print text is what optical character recognition was built for. Handwriting, a signature across a total, a stamp over the invoice number or a note in the margin is where a field comes back empty or wrong. NIST's OCR work centred on machine-print and hand-print forms for exactly this reason: the two are different problems."
+        },
+        {
+          "title": "What the reader does with the result",
+          "body": "The engine returns each word with a confidence score, and the reader groups those words into the fields a bookkeeper needs. A word with a low score does not become a wrong field silently; it becomes a flagged field you can check. Optical character recognition supplies the characters, and the grouping is what turns them into an invoice."
+        },
+        {
+          "title": "Read the page, not just one line",
+          "body": "A supplier's address block, a purchase-order number and a total can sit on the same horizontal band. The reader uses x and y positions to decide which figure belongs to which label, which is why a scan that keeps its columns straight extracts far better than one where the text flow has been flattened."
+        },
+        {
+          "title": "The characters the reader must not guess",
+          "body": "Digits, decimal points and currency symbols carry the arithmetic, and they are the characters a font renders most alike. A one, a lowercase l and a capital I differ by a few pixels; a narrow zero can read as an eight, and the dot in 12.50 can vanish entirely. That is why an invoice OCR tool treats a low flag on a figure as a prompt to look, not a rounding detail."
+        },
+        {
+          "title": "One bad pass, then a second look",
+          "body": "A second reading of the same page is not the same as a second opinion: most engines repeat the step and land on the same misread. What changes on a retry is the image, so the useful retry for an invoice OCR run is a better photograph of the same paper — flat, square to the lens, evenly lit, with the whole invoice inside the frame."
+        }
+      ]
+    },
+    {
+      "id": "text-pdf-vs-scanned",
+      "title": "Text-based PDF against scanned invoice",
+      "body": "Not every invoice needs optical character recognition, and knowing which one you have saves you the guesswork about accuracy. A PDF is a container: it can hold a real text layer, a photograph of a page, or both, and an invoice OCR tool treats the two cases differently.",
+      "steps": [
+        {
+          "title": "Tell the two apart before you trust the reading",
+          "body": "Open the PDF and drag the mouse across the invoice number. If the characters highlight in order, the file holds a text layer and the fields come out crisp. If nothing highlights, or the highlight sweeps an entire block, it is an invoice OCR job from edge to edge and the flags matter."
+        },
+        {
+          "title": "A scan inside a PDF behaves like a JPG",
+          "body": "A scanner saved straight to PDF usually embeds one picture per page, so it goes the same route as a JPG or a PNG scan. Page count is no guide: a fifty-page PDF can be all text layers, and a single page can be all image."
+        },
+        {
+          "title": "Small paper, big difference",
+          "body": "A monitor screenshot keeps its characters exactly as the software drew them. Paper introduces rotation, uneven light and background texture in one pass. A photo adds lens distortion and shadow; a flatbed scan adds dust. The two are close in accuracy only when the scan is flat and evenly lit."
+        },
+        {
+          "title": "Where the due date goes missing",
+          "body": "The due date often sits on the same line as the invoice date, or in a payment-terms block under the total. On a scan the label and its value can land on opposite sides of a line break. That is the commonest invoice OCR miss on dates, because a date that is plausible is not a date that is right."
+        },
+        {
+          "title": "Confirm against the source",
+          "body": "Every field you export should be checked against the page itself, not against the last invoice from that supplier. A different supplier can print the vendor and its tax number in the opposite order, and the due date may be worded as a term (net 30, due on receipt) rather than a date. The invoice OCR reading is a draft; the paper is the record."
+        }
+      ],
+      "table": {
+        "caption": "How each invoice source is read, and where each one goes wrong",
+        "columns": [
+          "Invoice source",
+          "How it is read",
+          "Typical failure",
+          "What you see on the page"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Text-based PDF exported from billing software",
+              "Characters are taken straight from the file's text layer; no image recognition involved",
+              "Broken column order, figures run together, a total on a second page",
+              "A clean extraction; almost no flags"
+            ],
+            "status": "working",
+            "recordKey": "text-pdf",
+            "evidenceRefs": [
+              "ev_213"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=151348"
+          },
+          {
+            "cells": [
+              "Scanned paper invoice saved as PDF or JPG",
+              "The page is an image and goes through optical character recognition",
+              "Low-resolution scans; borders read as digits",
+              "Confidence flags on the affected fields"
+            ],
+            "status": "working",
+            "recordKey": "scanned-pdf",
+            "evidenceRefs": [
+              "ev_213"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=151348"
+          },
+          {
+            "cells": [
+              "Phone photo of a printed invoice",
+              "OCR as above, then correction for angle and lighting",
+              "Glare, shadow, curl at the page edge, signature over a figure",
+              "Flags on several fields; a check against the total"
+            ],
+            "status": "working",
+            "recordKey": "phone-photo",
+            "evidenceRefs": [
+              "ev_213"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=151348"
+          },
+          {
+            "cells": [
+              "Handwritten or carbon-copy invoice",
+              "Handwriting recognition, a separate and much weaker problem",
+              "Names, dates and figures come back blank or wrong",
+              "Field left empty or flagged; check every one by hand"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "handwritten",
+            "observedAt": "2026-12-30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confidence-and-review",
+      "title": "Confidence flags and the review they ask for",
+      "body": "A confidence flag is the reader telling you which value it would check if it were you. It is not a verdict on the invoice, and it is not a percentage you should read as an accuracy claim.",
+      "items": [
+        {
+          "title": "What a flag means",
+          "body": "A low score on a field means the characters behind it were unclear — a broken digit in the total, a smudged invoice number, a vendor name split across two lines. The invoice OCR engine still prints its best guess; the flag says check this one first."
+        },
+        {
+          "title": "Which fields fail most",
+          "body": "Figures made of digits fail more than words: invoice numbers, tax amount and the total amount. Scanned invoices with a stamp or a pen mark over the figure are the common case. Vendor name and due date usually survive because they are long, ordinary words."
+        },
+        {
+          "title": "The check that does not depend on the reader",
+          "body": "Subtotal plus tax should equal the total. If the three values do not add up, at least one was misread, and the arithmetic tells you so even when every confidence flag looks fine. Check that sum before you copy any figure into a ledger."
+        },
+        {
+          "title": "Reviewing a scanned invoice in order",
+          "body": "Read the flags first, then the arithmetic check, then the line items. A line item that is one row short can still sum correctly if the reader folded it into the subtotal, so compare the row count against the page. Fix the flagged values in the editable fields beside the preview and the export carries your corrections, not the raw read."
+        },
+        {
+          "title": "A worked case",
+          "body": "A photographed invoice shows a subtotal of 1,240.00, tax of 74.40 and a total of 1,314.40. The sum is right, yet the invoice number reads 4B-0912 against a printed 4B-0982 and carries a low flag. The check caught nothing; the flag did. That is why both matter, and why you still compare an unflagged figure with the page beside it."
+        },
+        {
+          "title": "Retake instead of correcting",
+          "body": "When half a page comes back flagged, the scan is the problem rather than the invoice OCR reading. Re-photograph the invoice flat, in daylight, with the page filling the frame, and run it again. A second pass on a better image usually beats fixing six fields by hand, and you keep the original untouched."
+        },
+        {
+          "title": "What to write down when a field is wrong",
+          "body": "If a field comes back wrong, note what you saw on the paper and what the reader gave instead. That one line turns a vague complaint into a case the tool's owner can act on. You can send it through the [contact page](/contact/) with the invoice type and how you captured it."
+        },
+        {
+          "title": "Where the rest of the workflow lives",
+          "body": "One invoice at a time is what this page is for. A batch of supplier bills, a duplicate check across several months, or one merged spreadsheet belongs to the Pro plans described on the [pricing page](/pricing/), which accept the same kinds of files this invoice OCR reader takes. Nothing about the reading method changes with a plan."
+        }
+      ]
+    },
+    {
+      "id": "local-vs-cloud",
+      "title": "Local processing against cloud OCR",
+      "body": "Where the page image is read decides who sees your invoice before you do. The difference between local and cloud invoice OCR is not only speed.",
+      "items": [
+        {
+          "title": "Read in your browser",
+          "body": "The invoice OCR reader runs on your own computer: the invoice file stays on your device, the text is produced there, and nothing is sent to a server to be read. For a photographed invoice with a customer's address and a bank account on it, that is the smallest exposure there is."
+        },
+        {
+          "title": "Read in the cloud",
+          "body": "Cloud OCR services read your invoice on their servers, which lets them use larger models and handle more formats, at the cost of uploading the document and trusting the provider's retention policy. Many tools whose page says otherwise still send the file: check the network tab in your browser while you use one."
+        },
+        {
+          "title": "What the choice costs",
+          "body": "Local invoice OCR needs a recent desktop browser and takes longer per page on a big scan, while cloud services need an account and a connection. Neither is wrong; the point is to know which one you are using before you send a supplier's invoice anywhere."
+        },
+        {
+          "title": "Which way a bookkeeper should go",
+          "body": "For a single invoice you may be pasting into a spreadsheet, the browser route answers the question in one sitting and leaves nothing behind. Cloud services earn their place when you are processing a stack of supplier bills every week and want the reading handled for you. The deciding factor is usually who ends up holding the document, not which engine is cleverer."
+        },
+        {
+          "title": "A note on phones and tablets",
+          "body": "The reader needs a desktop browser with the memory to hold a page image. On a phone the page may load and stall on a large scan, so photograph the paper on the phone, move the file to a computer and read it there. That is a limit of the device, not of the invoice."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try it on your own invoice",
+      "body": "The reader at the top of this page takes a PDF, a JPG or a PNG — a scan, a phone photo or a born-digital file — and shows the recognised text, the confidence flag on each field, and whether subtotal plus tax equals the total. Drop your own invoice in, no sign-up and nothing uploaded; when the fields look right, export them as CSV. If the scan is too poor to read, you get a restore step rather than a substitute sample. When the fields are checked, [convert the invoice to CSV](/invoice-to-csv/) with the same documented columns.",
+      "steps": [
+        {
+          "title": "Give it a page you actually want read",
+          "body": "Start with the invoice that has been giving you trouble — the one with the stamp over the total, or the photo you took in a hurry. A clean sample tells you nothing you did not already know. This page is built for an invoice OCR reading to show you the weak spots first."
+        },
+        {
+          "title": "Look at the flags before the numbers",
+          "body": "The recognised text and a confidence flag per field come back together. Read the flags down the list, then the arithmetic, then the table row count against the paper, and only then trust a figure you need to book."
+        },
+        {
+          "title": "Fix what is wrong and export",
+          "body": "The fields are editable beside the document preview, so correct a flagged vendor name, an invoice number or an amount and the export carries your change. Export happens only for the fields you have confirmed, in fixed columns: vendor, invoice number, both dates, currency, subtotal, tax, total, and one row per line item."
+        },
+        {
+          "title": "When the file cannot be read",
+          "body": "A damaged file, an unsupported format or a page with no usable text produces a restore step with the next action rather than an invented result. The invoice OCR reader never substitutes a sample for your document."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Invoice OCR questions",
+      "body": "The questions people ask before trusting an invoice OCR reading."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is invoice OCR?",
+      "answer": "Invoice OCR is optical character recognition applied to an invoice: software reads a scanned, photographed or PDF invoice and turns the characters into fields — vendor name, invoice number, dates, currency, subtotal, tax amount, total amount and line items. The recognition step produces text; a second step groups that text into fields and checks the arithmetic."
+    },
+    {
+      "question": "Does every PDF need OCR?",
+      "answer": "No. A text-based PDF exported from billing software already contains a text layer, so the characters are read directly with no image recognition. OCR is only needed when the page is a picture — a scan or a photo. A PDF with a scanned page has an image inside it, and that image has to be recognised before any field can be extracted."
+    },
+    {
+      "question": "Why do invoice numbers and totals get misread most?",
+      "answer": "Digits are the hardest part of a page: a 3, 8 and 0 look alike at low resolution, a table border can be read as a 1, and a stamp or signature over a figure leaves too little to work with. NIST found character error rates on machine-print text ranging from about 1% to 74% as image quality degraded, so the scan decides how often an invoice OCR run trips."
+    },
+    {
+      "question": "Is a confidence score the same as accuracy?",
+      "answer": "No. A confidence flag says the reader is unsure of one value, not what percentage of fields it gets right overall. Treat a flagged field as one to check and an unflagged field as one to spot-check. The subtotal plus tax check is a stronger signal than any score, because it catches a wrong number even when the reader is confident."
+    },
+    {
+      "question": "Can OCR read a handwritten invoice?",
+      "answer": "Handwriting is a much weaker case than machine print; names, dates and figures covered by a pen or written by hand often come back empty or wrong. Invoice OCR flags them, but expect to check every field by hand. NIST's OCR program treated machine-print and hand-print as separate problems for that reason."
+    },
+    {
+      "question": "Is my invoice uploaded when the OCR runs in the browser?",
+      "answer": "Not on this site. The invoice OCR reader runs on your computer, so the file stays on your device and the text is produced there. That is different from a cloud service, which uploads your invoice to its servers to read it. If you use a tool whose page does not say where the reading happens, check your browser's network tab while it runs."
+    },
+    {
+      "question": "What formats can I try?",
+      "answer": "A PDF, a JPG or a PNG. A text-based PDF is read from its text layer; an image or a scanned PDF goes through character recognition. A file that is damaged, in another format, or too blurred to read gives you a restore step with what to do next rather than a made-up result."
+    },
+    {
+      "question": "After OCR, how do I get the data into a spreadsheet?",
+      "answer": "Check the flagged fields in the editable panel, confirm the subtotal plus tax check, then export the confirmed values as CSV with the same fixed columns as the converter. Line items become one row each, so the file can be pasted straight into a bookkeeping sheet. The [invoice to CSV page](/invoice-to-csv/) lists the columns."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://invoicescanner.net/invoice-ocr/#article",
+    "url": "https://invoicescanner.net/invoice-ocr/",
+    "headline": "Invoice OCR: how it reads a scanned invoice and where it fails",
+    "description": "How invoice OCR reads scanned and photographed invoices, which fields fail most often, how confidence flags work, and how to test it on your own invoice in the browser.",
+    "inLanguage": "en",
+    "mainEntityOfPage": {
+      "@id": "https://invoicescanner.net/invoice-ocr/#webpage"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://invoicescanner.net/#organization",
+      "name": "Invoice Scanner",
+      "url": "https://invoicescanner.net/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "@id": "https://invoicescanner.net/#software",
+      "name": "Invoice Scanner",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any recent desktop browser"
+    }
+  }
+}

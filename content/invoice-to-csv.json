@@ -1,0 +1,588 @@
+{
+  "title": "Invoice to CSV — Free Converter With Documented Columns",
+  "description": "Convert a PDF or photo invoice to CSV in your browser. Documented columns for vendor, invoice number, dates, currency, tax, total and line items. Review, then download.",
+  "h1": "Invoice to CSV: the columns, the review step, the file",
+  "heroText": "Drop in a supplier invoice — a text PDF, a scanned page or a phone photo — and Invoice Scanner reads it in your browser. You get nine fixed columns and one row per line item, and you check the numbers before you download the CSV.",
+  "ctas": [
+    {
+      "label": "Convert my invoice to CSV",
+      "href": "/invoice-to-csv/",
+      "primary": true
+    },
+    {
+      "label": "See how a scanned invoice is read",
+      "href": "/invoice-ocr/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "scanner",
+      "title": "One invoice in, one CSV out",
+      "body": "The converter sits at the top of this page and takes the document in front of you. Three kinds turn up, and it treats them differently.",
+      "items": [
+        {
+          "title": "A text PDF",
+          "body": "The invoice was made in software and its characters are stored as text. They are read directly, with no OCR, and the field values are the most reliable of the three kinds."
+        },
+        {
+          "title": "A scanned invoice",
+          "body": "A scanner turned paper into a picture, even though the file is called PDF. The page goes through OCR, and every field carries a confidence flag you can read."
+        },
+        {
+          "title": "A phone photo",
+          "body": "A JPG or PNG shot at an angle works but is the thinnest case. Crop to the invoice, keep the whole page in frame and avoid flash glare on a glossy page."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Choose the invoice",
+          "body": "One PDF, JPG or PNG. A text PDF is read directly; a photo or scan goes through OCR."
+        },
+        {
+          "title": "Check the fields",
+          "body": "Vendor, invoice number, both dates, currency, subtotal, tax, total and each line item are editable. Flagged fields need a look before you export."
+        },
+        {
+          "title": "Download the CSV",
+          "body": "The column map is shown before the file leaves, with one row per line item and the invoice header repeated on every row."
+        },
+        {
+          "title": "Confirm the file opens",
+          "body": "Open the download in a spreadsheet to check the header line and the first row before it goes anywhere near your ledger."
+        }
+      ]
+    },
+    {
+      "id": "csv-columns",
+      "title": "The twelve columns, and what each one holds",
+      "body": "An invoice to CSV file needs a header its reader can predict. Every invoice this converter handles produces the same twelve column names.",
+      "items": [
+        {
+          "title": "The header repeats on every line",
+          "body": "An invoice with five lines becomes five rows. Vendor, invoice number, dates, currency, subtotal, tax and total are copied on each row so a line can be filtered on its own."
+        },
+        {
+          "title": "One file, one header row",
+          "body": "No title row, no totals row, no blank line. The first row is the column names; the last is the final line item of the invoice."
+        },
+        {
+          "title": "Numbers without decoration",
+          "body": "Amounts carry no currency symbol and no thousands separator, so 1,250.00 is written 1250.00. A field with nothing on the invoice stays empty instead of holding 0."
+        },
+        {
+          "title": "Leading zeros survive",
+          "body": "An invoice number like 00417 stays text. Open the file in Excel through Data then From Text/CSV and set that column to Text, or the zeros drop."
+        },
+        {
+          "title": "Lowercase names, no spaces",
+          "body": "Column names use lowercase letters and underscores, so a spreadsheet formula, a pivot source or a database loader never has to guess whether a space or a capital should be there."
+        },
+        {
+          "title": "The same header every time",
+          "body": "Convert the same invoice twice, or two invoices from different suppliers, and the first line of the file is identical. That is what makes two exports appendable into one sheet."
+        },
+        {
+          "title": "Line amounts can be recomputed",
+          "body": "line_amount is quantity times unit price, written to two decimals. After import, a spreadsheet column that multiplies the two must reproduce the amount, a fast way to spot a misread digit."
+        },
+        {
+          "title": "What the file does not carry",
+          "body": "No account codes, no customer name, no payment terms, no tax category. Those belong to the accounting system you are importing into, and each system names them differently."
+        }
+      ],
+      "table": {
+        "caption": "Invoice Scanner CSV export: the fixed header row and what each column holds",
+        "columns": [
+          "Column",
+          "What it holds",
+          "Format"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "vendor",
+              "Supplier name as printed on the invoice",
+              "Text"
+            ]
+          },
+          {
+            "cells": [
+              "invoice_number",
+              "The invoice number, leading zeros kept",
+              "Text"
+            ]
+          },
+          {
+            "cells": [
+              "invoice_date",
+              "Date the invoice was issued",
+              "YYYY-MM-DD"
+            ]
+          },
+          {
+            "cells": [
+              "due_date",
+              "Payment due date; blank when the invoice gives none",
+              "YYYY-MM-DD"
+            ]
+          },
+          {
+            "cells": [
+              "currency",
+              "ISO 4217 code, e.g. USD, EUR",
+              "Text"
+            ]
+          },
+          {
+            "cells": [
+              "subtotal",
+              "Amount before tax",
+              "Number, 2 decimals"
+            ]
+          },
+          {
+            "cells": [
+              "tax",
+              "Total tax amount",
+              "Number, 2 decimals"
+            ]
+          },
+          {
+            "cells": [
+              "total",
+              "Invoice total as printed",
+              "Number, 2 decimals"
+            ]
+          },
+          {
+            "cells": [
+              "line_description",
+              "Description of the line item",
+              "Text"
+            ]
+          },
+          {
+            "cells": [
+              "line_quantity",
+              "Quantity on the line",
+              "Number"
+            ]
+          },
+          {
+            "cells": [
+              "line_unit_price",
+              "Price per unit on the line",
+              "Number, 2 decimals"
+            ]
+          },
+          {
+            "cells": [
+              "line_amount",
+              "Quantity times unit price",
+              "Number, 2 decimals"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one invoice, four rows",
+      "body": "One finished invoice to CSV conversion, end to end: three line items, one tax rate, one currency. The rows below are the file itself.",
+      "steps": [
+        {
+          "title": "Read the header block",
+          "body": "Vendor, invoice number, issue date, due date and currency come from the top of the page. The vendor name is taken as printed, including the legal suffix, so it matches the supplier account you already have."
+        },
+        {
+          "title": "Check the arithmetic",
+          "body": "152 + 840 + 248 = 1240.00 subtotal. The tax line prints 8 percent, which is 99.20 on that subtotal. 1240.00 + 99.20 = 1339.20 total. The three sums agree, so nothing in this invoice is flagged for arithmetic."
+        },
+        {
+          "title": "Look at the flag",
+          "body": "The delivery line carries a flat 248.00 with no unit price on the source. The tool writes quantity 1 and flags the unit price so you confirm it rather than accepting a guess. Edit it or leave it blank; the CSV carries what you confirmed."
+        },
+        {
+          "title": "Watch the invoice number",
+          "body": "The number prints as 00417. It is exported as text, so the zeros are still there after import. If a sheet strips them, that column was opened as a number, not the tool's doing."
+        },
+        {
+          "title": "Download",
+          "body": "The file is named after the invoice number, invoice-00417.csv, and holds one header row and three data rows. Reconvert the same invoice to check that the header line has not changed."
+        }
+      ],
+      "table": {
+        "caption": "Worked example — a three-line USD invoice converted to CSV",
+        "columns": [
+          "Row",
+          "vendor",
+          "invoice_number",
+          "invoice_date",
+          "due_date",
+          "currency",
+          "subtotal",
+          "tax",
+          "total",
+          "line_description",
+          "line_quantity",
+          "line_unit_price",
+          "line_amount"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Northline Office Supply",
+              "00417",
+              "2026-03-04",
+              "2026-04-03",
+              "USD",
+              "1240.00",
+              "99.20",
+              "1339.20",
+              "A4 copy paper, box of 5",
+              "4",
+              "38.00",
+              "152.00"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "Northline Office Supply",
+              "00417",
+              "2026-03-04",
+              "2026-04-03",
+              "USD",
+              "1240.00",
+              "99.20",
+              "1339.20",
+              "Toner cartridge, black",
+              "2",
+              "420.00",
+              "840.00"
+            ]
+          },
+          {
+            "cells": [
+              "3",
+              "Northline Office Supply",
+              "00417",
+              "2026-03-04",
+              "2026-04-03",
+              "USD",
+              "1240.00",
+              "99.20",
+              "1339.20",
+              "Delivery",
+              "1",
+              "248.00",
+              "248.00"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "totals-check",
+      "title": "Subtotal, tax and total must agree",
+      "body": "Two sums must close before the invoice to CSV export is trustworthy. The converter runs both and flags the field that did not.",
+      "items": [
+        {
+          "title": "Line sum against subtotal",
+          "body": "The line amounts are added and compared with the subtotal field. When they differ, both numbers are shown with the gap, so you can see whether a line was missed or a decimal slipped."
+        },
+        {
+          "title": "Subtotal plus tax against total",
+          "body": "The check the invoice itself should pass. When the two values differ, you see both and the difference in the invoice currency. A one-cent gap is still a gap."
+        },
+        {
+          "title": "Flagged means look, not wrong",
+          "body": "A flag marks a reading the tool is unsure of, or a sum that did not close. It is a prompt to compare the field with the document, not a verdict on the supplier's arithmetic."
+        },
+        {
+          "title": "Rounding in the invoice's favour",
+          "body": "Many invoices round tax to the cent per line and then sum it, which can sit a cent or two off a tax computed on the subtotal. The check uses a one-cent tolerance for that reason and still flags larger gaps."
+        },
+        {
+          "title": "A tax-inclusive total",
+          "body": "When the printed line prices already include tax, the subtotal times the rate will not match the tax field. That is flagged for review because the invoice is quoting two different shapes of the same amount."
+        },
+        {
+          "title": "Discounts and shipping",
+          "body": "A discount or a shipping charge appears as its own line with a negative or positive amount, so the line sum still equals the subtotal. If a discount is buried inside a line price instead, the subtotal read from the page may not add up and is flagged."
+        },
+        {
+          "title": "A zero-tax invoice",
+          "body": "An invoice with no tax prints 0.00 in the tax column rather than a blank, so the subtotal plus tax check still runs and a spreadsheet sum stays numeric."
+        },
+        {
+          "title": "What the check cannot see",
+          "body": "It cannot tell whether the price per unit is the one you negotiated, or whether the invoice was already paid. It confirms that the arithmetic on the page closes, nothing more."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the file is not read cleanly",
+      "body": "A clean invoice to CSV export starts with a readable document. When the file is not read cleanly, these are the cases and what to do.",
+      "items": [
+        {
+          "title": "Scanned page, no text layer",
+          "body": "The tool runs OCR instead of reading text. If the result is thin, scan again at 300 dpi, straighten the page, and crop to the invoice border before uploading."
+        },
+        {
+          "title": "Damaged or password-protected PDF",
+          "body": "Unlock the PDF in a reader first, or print the page to a new PDF and upload that. A file cut off mid-download will not open; fetch it again from the sender."
+        },
+        {
+          "title": "The dates came out swapped",
+          "body": "A date reading 03/04/2026 could be March 4 or April 3. The field is flagged for that reason. Pick the order your invoice uses, then check both dates in the preview before exporting."
+        },
+        {
+          "title": "A number lost its zeros",
+          "body": "Invoice numbers export as text. If a spreadsheet eats the leading zeros, import the file through its text import step and set that column to Text instead of double-clicking the CSV."
+        },
+        {
+          "title": "Two currencies on one invoice",
+          "body": "The currency column holds one code, the one the invoice totals in. A second currency mentioned in the body has to be converted inside the line description, never inside the amount."
+        },
+        {
+          "title": "The whole page came back empty",
+          "body": "That is the message for a file with no readable text and OCR that found nothing. Try the original, not a screenshot of a screenshot; a screenshot of a PDF loses the text layer that a PDF carries."
+        },
+        {
+          "title": "A line item merged with its neighbour",
+          "body": "Dense tables with wrapped descriptions are the usual cause. Edit the description and quantity in the preview, or split the line in your sheet after export; the arithmetic check will tell you whether a line is missing."
+        },
+        {
+          "title": "The wrong vendor was picked up",
+          "body": "A logo or a bank block can be read as the supplier. Vendor is an editable field; set it to the name on the invoice header, then check that the row on screen matches what you typed."
+        }
+      ]
+    },
+    {
+      "id": "import-to-accounting",
+      "title": "What the file will and will not load into",
+      "body": "An invoice to CSV download is useful only if something opens it. Three readers handle the file, each on its own terms.",
+      "items": [
+        {
+          "title": "QuickBooks Online invoices",
+          "body": "QuickBooks Online takes one row per line item and repeats the invoice number and customer on every row. Its import caps a file at 100 invoices and 1,000 rows, and US sales tax blocks invoice CSV import entirely."
+        },
+        {
+          "title": "Xero bills",
+          "body": "Xero's bill import expects its own column names such as ContactName and InvoiceNumber. Our header row differs, so rename or map the columns in a sheet before you upload."
+        },
+        {
+          "title": "A plain spreadsheet",
+          "body": "Open the file in Excel, Numbers or Google Sheets and every line item is a row you can pivot, filter or sum. This is the use the file needs no adaptation for."
+        },
+        {
+          "title": "Counting rows before you import",
+          "body": "A 60-line invoice counts as 60 rows against QuickBooks' 1,000-row cap, and a batch of long invoices can hit that limit well before the 100-invoice ceiling. Count rows, not pages."
+        },
+        {
+          "title": "Totalling per supplier",
+          "body": "Pivot on vendor with total as the value to get what one supplier billed in a period. Because the header repeats on every line, the pivot is one click rather than a cleaned-up sheet first."
+        },
+        {
+          "title": "Finding foreign invoices",
+          "body": "Filter the currency column to anything other than your base currency, then reconcile those lines separately. The amount there is in the supplier's currency, not yours."
+        },
+        {
+          "title": "Checking for a repeated invoice",
+          "body": "Count invoice_number per vendor. A count above one means the same invoice was entered twice, the case the paid duplicate check watches for you across a batch."
+        },
+        {
+          "title": "Importing the same month twice",
+          "body": "Keep the CSV, not just the rows in the ledger. If an import fails halfway, you re-run the file rather than re-reading the paper, and the fixed header means the second run maps the same way."
+        },
+        {
+          "title": "Saved templates save the mapping",
+          "body": "Mapping the header once, then saving the import template in the accounting system, means the next month's CSV maps the same way without touching the column names again."
+        },
+        {
+          "title": "Keep the file beside the invoice",
+          "body": "Store the CSV next to the original PDF for the period. It is the searchable, sortable copy of the invoice, and it costs nothing to keep."
+        }
+      ]
+    },
+    {
+      "id": "pro-export",
+      "title": "Batch processing, duplicates and merged exports",
+      "body": "Batch processing takes the invoice to CSV job from one document to a folder of them.",
+      "items": [
+        {
+          "title": "Batch invoices",
+          "body": "Batch processing covers 250 invoices a month in batches of up to 50 files on Pro, and 1,000 a month in batches of up to 100 on Studio."
+        },
+        {
+          "title": "Duplicate checks",
+          "body": "A duplicate invoice check runs 250 times a month on Pro and 1,000 on Studio. A repeated invoice number from the same vendor is flagged before you enter it twice."
+        },
+        {
+          "title": "Merged Excel and JSON",
+          "body": "One workbook or JSON file for the whole batch, 250 merged exports a month on Pro and 1,000 on Studio. The source documents still stay on your device."
+        },
+        {
+          "title": "One invoice a month is not a batch",
+          "body": "If you convert a handful of invoices a month, the free single-invoice converter covers it and needs no plan at all."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the invoice to CSV converter free?",
+      "answer": "Yes. One invoice at a time is free, with no account and no sign-up. You can convert, edit the fields and download the CSV without paying. Batch conversion, duplicate checks and merged Excel or JSON exports are part of the paid plans on the pricing page."
+    },
+    {
+      "question": "Does my invoice get uploaded to a server?",
+      "answer": "No. The file is read in your browser: text comes out of a PDF locally and a photo or scan goes through OCR on your device. Nothing is uploaded, so the invoice never leaves the computer you are using, and no document content is recorded in analytics."
+    },
+    {
+      "question": "How many rows does one invoice produce?",
+      "answer": "One row per line item, with the vendor, invoice number, dates, currency, subtotal, tax and total repeated on every row. A three-line invoice gives three data rows plus one header row. A single-line invoice gives one data row."
+    },
+    {
+      "question": "What happens to a field the tool is unsure about?",
+      "answer": "It is flagged, not silently filled in. A flagged field stays editable, and the column map shown before download marks it so you know which value to compare with the paper. The CSV contains what you confirmed, not what the reader guessed."
+    },
+    {
+      "question": "Can I convert a photographed or scanned invoice?",
+      "answer": "Yes. A JPG or PNG photo and a scanned PDF both go through OCR, which turns the image into text before the fields are read. A clean, straight scan at around 300 dpi reads best; a tilted phone photo of a crumpled page is the case that produces the most flags."
+    },
+    {
+      "question": "Which date format is in the CSV?",
+      "answer": "Dates are exported as YYYY-MM-DD, for example 2026-03-04, whatever order they were printed in. A date that is ambiguous on the invoice, such as 03/04, is flagged so you can set the order before you export."
+    },
+    {
+      "question": "Will QuickBooks or Xero import the file as it is?",
+      "answer": "Sometimes, with mapping. QuickBooks Online invoice import expects its own column names and one row per line item, and it blocks US invoice CSV imports when sales tax is set up. Xero bill import expects names such as ContactName. Our header row is fixed, so rename the columns in your sheet first."
+    },
+    {
+      "question": "What do I get in Pro that the free converter does not do?",
+      "answer": "Batch processing of many invoices, a duplicate invoice check, a merged Excel workbook and JSON export, with monthly limits of 250 on Pro at $9 a month and 1,000 on Studio at $19 a month. See the pricing page for the yearly prices and the full list."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://invoicescanner.net/invoice-to-csv/#webpage",
+        "url": "https://invoicescanner.net/invoice-to-csv/",
+        "name": "Invoice to CSV — Free Converter With Documented Columns",
+        "description": "Convert a PDF or photo invoice to CSV in your browser. Documented columns for vendor, invoice number, dates, currency, tax, total and line items. Review, then download.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://invoicescanner.net/#website"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://invoicescanner.net/invoice-to-csv/#app",
+        "name": "Invoice Scanner — Invoice to CSV",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://invoicescanner.net/invoice-to-csv/",
+        "description": "Converts one PDF, JPG or PNG invoice into a fixed-column CSV in the browser, checking subtotal plus tax against the total and flagging uncertain fields.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://invoicescanner.net/#organization"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://invoicescanner.net/invoice-to-csv/#article",
+        "headline": "Invoice to CSV: the columns, the review step, the file",
+        "mainEntityOfPage": {
+          "@id": "https://invoicescanner.net/invoice-to-csv/#webpage"
+        },
+        "author": {
+          "@id": "https://invoicescanner.net/#organization"
+        },
+        "publisher": {
+          "@id": "https://invoicescanner.net/#organization"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://invoicescanner.net/invoice-to-csv/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the invoice to CSV converter free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. One invoice at a time is free, with no account and no sign-up. You can convert, edit the fields and download the CSV without paying. Batch conversion, duplicate checks and merged Excel or JSON exports are part of the paid plans on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my invoice get uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is read in your browser: text comes out of a PDF locally and a photo or scan goes through OCR on your device. Nothing is uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many rows does one invoice produce?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One row per line item, with the vendor, invoice number, dates, currency, subtotal, tax and total repeated on every row. A three-line invoice gives three data rows plus one header row."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to a field the tool is unsure about?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is flagged, not silently filled in. A flagged field stays editable and is marked in the column map shown before download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a photographed or scanned invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A JPG or PNG photo and a scanned PDF both go through OCR. A clean, straight scan at around 300 dpi reads best."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which date format is in the CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dates are exported as YYYY-MM-DD, for example 2026-03-04, whatever order they were printed in. An ambiguous date is flagged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will QuickBooks or Xero import the file as it is?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sometimes, with mapping. QuickBooks Online and Xero each expect their own column names, so rename the columns in your sheet first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I get in Pro that the free converter does not do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Batch processing, a duplicate invoice check, a merged Excel workbook and JSON export, with monthly limits of 250 on Pro at $9 a month and 1,000 on Studio at $19 a month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

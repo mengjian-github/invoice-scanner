@@ -1,0 +1,40 @@
+{
+  "title": "Invoice Scanner cookies policy",
+  "description": "Invoice Scanner stores one necessary session cookie and remembers your billing view preference. No advertising or third-party tracking cookies are set.",
+  "h1": "Invoice Scanner cookies policy",
+  "heroText": "Invoice Scanner sets the cookies it needs to keep you signed in and to remember which billing view you picked. It does not set advertising cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies we set",
+      "body": "There are two: a necessary session cookie for sign-in, and a preference cookie that remembers whether you last looked at monthly or yearly prices.",
+      "items": [
+        {
+          "title": "Necessary session cookie",
+          "body": "Keeps you signed in between pages. It contains no invoice data and cannot be turned off while you have an account."
+        },
+        {
+          "title": "Preference cookie",
+          "body": "Remembers the billing view you picked on the pricing page. It holds one value and no invoice content."
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "Usage events record which page was opened and which button was pressed. They never carry an invoice field, a document name or a line item."
+    },
+    {
+      "id": "choices",
+      "title": "Your choices",
+      "body": "Clearing your browser cookies removes the preference and signs you out. Deleting the account removes the session cookie for good. Any question about these goes to the [message form on the contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Invoice Scanner cookies policy",
+    "url": "https://invoicescanner.net/cookies/"
+  }
+}

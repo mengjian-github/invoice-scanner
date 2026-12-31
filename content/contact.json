@@ -1,0 +1,44 @@
+{
+  "title": "Contact Invoice Scanner: message form, what to include",
+  "description": "Send a message about a result that looks wrong, a missing feature, a paid plan or a privacy request. Tell us what to look for and we will reply to it.",
+  "h1": "Contact Invoice Scanner",
+  "heroText": "Use the message form below to reach the person who runs Invoice Scanner. Every message is read by the owner; there is no support queue.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Say which kind of message it is in the first line, so it is handled the right way.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the file or invoice it came from and the value you expected — the tax amount, a currency code or a total. The fields you corrected matter more than a screenshot."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Name the invoice format or the step you were on when it stopped matching your workflow. A sample file helps more than a description."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Give the email address on the account and the date of the charge. Do not send card numbers in the form."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which invoice or which account, and we will confirm when it is done."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Invoice Scanner reads invoices and exports the fields; it is not your accountant and it does not file for you. For a tax return, an audit or a dispute with a supplier, use the filed document or ask your tax adviser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Invoice Scanner",
+    "url": "https://invoicescanner.net/contact/",
+    "description": "How to reach Invoice Scanner and what to include in a message."
+  }
+}
