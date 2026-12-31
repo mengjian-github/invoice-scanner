@@ -216,9 +216,9 @@ a.ss-cta {
 .ss-hero-inner,
 .ss-section-inner {
   width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
   box-sizing: border-box;
 }
 .ss-hero-inner > h1 {
@@ -851,9 +851,9 @@ a.ss-cta {
 /* --- legal --------------------------------------------------------------- */
 .ss-legal {
   width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
   box-sizing: border-box;
 }
 .ss-legal .ss-section-inner {
@@ -910,6 +910,9 @@ footer.ss-footer {
   .inv-item-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .inv-line-desc {
+    grid-column: 1 / -1;
+  }
   .inv-tool .ss-table,
   .ss-scroll .ss-table {
     font-size: 0.92rem;
@@ -921,6 +924,16 @@ footer.ss-footer {
   .ss-tool,
   .ss-hero-inner {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .inv-item-fields,
+  .inv-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inv-line-desc {
+    grid-column: auto;
   }
 }
 
