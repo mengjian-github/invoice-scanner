@@ -19,7 +19,7 @@
     {
       "id": "scanner",
       "title": "What the scanner gives you",
-      "body": "One workspace, one invoice: the document sits on one side and the fields the invoice scanner read sit on the other, so you correct a value while looking at the line it came from. Nothing is filed, nothing is queued.",
+      "body": "One workspace, one invoice: the document sits on one side and the fields the invoice scanner read sit on the other, so you correct a value while looking at the line it came from. Nothing is filed, nothing is queued. Photo tips, failure states and multi-page stacks are on the [invoice OCR guide](/invoice-ocr/) and the [invoice to CSV guide](/invoice-to-csv/).",
       "items": [
         {
           "title": "Your own PDF",
@@ -32,18 +32,6 @@
         {
           "title": "The built-in test invoice",
           "body": "A sample is one button, never a stand-in for your file. The invoice scanner shows what a finished extraction looks like before you commit."
-        },
-        {
-          "title": "A quick way to break it",
-          "body": "Every failure state tells you the way out: a scanned PDF with no text is routed through the same image path as a photo, a damaged file is asked for again after a fresh download from your supplier's portal, and a format outside PDF, JPG and PNG is named as unsupported rather than silently retried."
-        },
-        {
-          "title": "Before you drop the page",
-          "body": "A flat page and even light beat a tilt, so hold the phone square to the sheet and use the PDF your supplier emailed if you have it. No scanner, no extra software, no second app to open."
-        },
-        {
-          "title": "Working on more than one document",
-          "body": "One invoice at a time is the free path. A batch of files, the duplicate check across them and one merged spreadsheet belong to the paid plans described further down."
         },
         {
           "title": "Where you keep the result",
@@ -120,14 +108,6 @@
           "body": "One row per line, with description, quantity, unit price and line amount. A line the invoice scanner could not parse stays empty rather than blending into the line above."
         },
         {
-          "title": "Partial amounts and discounts",
-          "body": "A discount line or a partial deposit keeps its own row when the invoice prints it that way, so the exported total still adds up to the figure on the page."
-        },
-        {
-          "title": "Where the reader gets its defaults",
-          "body": "A label reading VAT, GST or HST is still carried in the tax column rather than being split into a second field, because the amount is what posts. Odd shapes outside these fields stay out of the file."
-        },
-        {
           "title": "What the field names mean",
           "body": "The header labels match the column map on the [invoice to CSV](/invoice-to-csv/) page exactly, so a saved spreadsheet template keeps working between vendors."
         }
@@ -136,7 +116,7 @@
     {
       "id": "totals-check",
       "title": "The check that earns the review",
-      "body": "Arithmetic is cheap to do and catches the mistakes a person makes at 11pm: a line dropped in the middle, a tax rate applied to the wrong subtotal, a total that disagrees with its own lines. An invoice scanner that skips this step is only half done.",
+      "body": "Arithmetic is cheap to do and catches the mistakes a person makes at 11pm: a line dropped in the middle, a tax rate applied to the wrong subtotal, a total that disagrees with its own lines. An invoice scanner that skips this step is only half done. The arithmetic walk-through, mismatch causes and rounding rules are in the [invoice to CSV guide](/invoice-to-csv/).",
       "items": [
         {
           "title": "Subtotal plus tax must equal total",
@@ -147,31 +127,15 @@
           "body": "When the printed lines do not sum to the printed subtotal, the difference is shown so you can find the missing row instead of trusting the file. A third line left off the bottom shows up as its own amount."
         },
         {
-          "title": "When the gap is real money",
-          "body": "A subtotal of $1,180 with tax at 5% gives $59.00, not the $62.00 printed on a total of $1,242. The $3 gap is reported in the invoice currency, so you decide whether the vendor typed the rate or the figure."
-        },
-        {
           "title": "A flagged total is still exportable",
           "body": "You can download anyway. The file carries your confirmation, so a flagged and unchecked value is never passed off as checked."
-        },
-        {
-          "title": "What a mismatch usually means",
-          "body": "Three causes cover most of them: tax taken on a base that already includes tax, a line that belongs to the next page, and a total typed by hand rather than computed. The size of the gap tells you which to look for."
-        },
-        {
-          "title": "Round a unit price before you trust the line",
-          "body": "A line of six units at $4.35 with the amount printed as $26.10 will not sum if the scanner read the rate as $4.34. Correcting the unit price fixes both the line and the check."
-        },
-        {
-          "title": "What the check cannot tell you",
-          "body": "It confirms the invoice adds up, not that the amount was agreed. Matching a total against a purchase order or a bank payment is still a job for your ledger."
         }
       ]
     },
     {
       "id": "how-it-reads",
       "title": "Where the work happens",
-      "body": "The file never leaves your device. Reading, checking and the download all run in the browser tab you opened, so local processing is the default rather than an option to find in an invoice scanner.",
+      "body": "The file never leaves your device. Reading, checking and the download all run in the browser tab you opened, so local processing is the default rather than an option to find in an invoice scanner. When the reader struggles, and why a paid plan reads harder scans, are on the [invoice OCR guide](/invoice-ocr/) and on [pricing](/pricing/).",
       "items": [
         {
           "title": "Nothing is uploaded",
@@ -180,14 +144,6 @@
         {
           "title": "Cleared when the tab closes",
           "body": "The document and the fields it produced live in the tab's memory. Close it and they are gone; there is no session to sign out of."
-        },
-        {
-          "title": "When the reader struggles",
-          "body": "Very large scans and noisy photos read worse than a clean text-based PDF, and the flag on each field is how the page tells you which of the two happened. Where it fails, the field stays open for you."
-        },
-        {
-          "title": "Why the flags matter more than the score",
-          "body": "No reader gets every invoice right, so the useful signal is where it is unsure rather than a blanket accuracy number. The [invoice OCR](/invoice-ocr/) page sets out what the reader does with a low-confidence line and the cases it still fails on."
         },
         {
           "title": "A stronger model behind a paid plan",
@@ -202,7 +158,7 @@
     {
       "id": "batch-and-duplicates",
       "title": "When you have a stack, not a sheet",
-      "body": "Single invoices stay free with no count limit. Paid plans exist for the month-end pile: batch extraction, duplicate invoice detection and one merged export.",
+      "body": "Single invoices stay free with no count limit. Paid plans exist for the month-end pile: batch extraction, duplicate invoice detection and one merged export. What each plan includes, when to move up and how stacks are handed back are on [pricing](/pricing/).",
       "items": [
         {
           "title": "Pro — $9 a month, or $85 a year",
@@ -211,22 +167,6 @@
         {
           "title": "Studio — $19 a month, or $180 a year",
           "body": "1,000 invoices a month, batches of up to 100 files, 1,000 duplicate checks and 1,000 merged Excel exports, for a bookkeeper or a busier office."
-        },
-        {
-          "title": "Both plans on the same engine",
-          "body": "Batch work uses the same browser-based reader as the free single invoice. The paid plans buy volume and the merge, not a different engine."
-        },
-        {
-          "title": "How a stack is handed back",
-          "body": "A drop of fifty files comes back as one table with a row per invoice and a column that names the source file, so a line you disagree with can be traced to the sheet it came from. One bad file in the stack is flagged rather than failing the whole run."
-        },
-        {
-          "title": "When to move up a plan",
-          "body": "Reach the monthly count or hit a batch ceiling and the next tier is the one that lifts it. Nothing is charged until you pick a plan, and the free single invoice keeps working either way."
-        },
-        {
-          "title": "How duplicate detection scores a pair",
-          "body": "Two files match on vendor name and invoice number first, then on the total amount and date when the number is missing or is typed differently. A pair is shown as a candidate for you to confirm, never deleted."
         }
       ]
     },

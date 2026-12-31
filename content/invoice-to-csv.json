@@ -19,7 +19,7 @@
     {
       "id": "scanner",
       "title": "One invoice in, one CSV out",
-      "body": "The converter sits at the top of this page and takes the document in front of you. Three kinds turn up, and it treats them differently.",
+      "body": "The [invoice scanner](/) takes the document in front of you. Three kinds turn up, and it treats them differently.",
       "items": [
         {
           "title": "A text PDF",

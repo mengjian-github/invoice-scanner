@@ -2,8 +2,6 @@ import pageContent from "../../content/invoice-ocr.json";
 import { SiteShell } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SAMPLE_INVOICES } from "@/lib/samples";
-import { InvoiceWorkbench } from "./InvoiceWorkbench";
 import { FaqList, SectionList, type ContentSection, type FaqEntry } from "./SectionList";
 
 const content = pageContent as unknown as {
@@ -17,15 +15,9 @@ export function InvoiceOcrPage() {
   const t = uiStringsFor(siteConfig.language);
   return (
     <SiteShell config={siteConfig}>
-      <section className="ss-hero" id="tool">
+      <section className="ss-hero">
         <div className="ss-hero-inner">
           <h1>{content.h1 ?? "Invoice OCR"}</h1>
-          <InvoiceWorkbench
-            capability="invoice-ocr"
-            t={t}
-            initialText=""
-            samples={SAMPLE_INVOICES.map((s) => ({ id: s.id, label: s.label, text: s.text }))}
-          />
         </div>
       </section>
       {content.heroText ? (
@@ -39,7 +31,7 @@ export function InvoiceOcrPage() {
       <FaqList faq={content.faq ?? []} title={t.faqTitle} />
       <section className="ss-section ss-closing">
         <div className="ss-section-inner">
-          <a className="ss-primary ss-closing-link" href="#tool">Read an invoice with OCR</a>
+          <a className="ss-primary ss-closing-link" href="/#tool">Read an invoice with OCR</a>
         </div>
       </section>
     </SiteShell>

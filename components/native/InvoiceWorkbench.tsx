@@ -304,7 +304,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
           }}
         >
           <p className="inv-drop-text">{t.toolDropHere}</p>
-          <label className="ss-file ss-secondary inv-choose" htmlFor={fileId}>
+          <label className={hasInput ? "ss-file ss-secondary inv-choose" : "ss-file ss-primary inv-choose"} htmlFor={fileId}>
             {t.toolChooseFile}
             <input
               ref={inputRef}
@@ -347,7 +347,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
               data-tool-input="invoice-text"
               value={text}
               spellCheck={false}
-              rows={10}
+              rows={6}
               placeholder={t.toolTextPlaceholder}
               onChange={(event) => {
                 setText(event.target.value);
@@ -365,7 +365,7 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
         <div className="ss-action">
           <button
             type="button"
-            className="ss-primary inv-run"
+            className={hasInput ? "ss-primary inv-run" : "ss-secondary inv-run"}
             data-tool-run=""
             data-jtbd-action=""
             aria-disabled={!hasInput ? "true" : undefined}
@@ -421,30 +421,25 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
           data-tool-output=""
           data-shipsite-sample={lastSample !== null ? "true" : undefined}
         >
+          <div className="inv-verdict-wrap">
+            <p className="inv-verdict double-rule">
+              {verdictLine}
+            </p>
+          </div>
+
           <div className="inv-fields">
             <h3 className="inv-subhead">{t.toolFieldsTitle}</h3>
-            <div className="inv-field-grid">
-              {INVOICE_FIELDS.map((id) => {
-                const inputId = `${uid}-field-${id}`;
-                return (
-                  <div key={id} className={flagged[id] ? "inv-field is-flagged" : "inv-field"}>
-                    <label className="ss-field-label" htmlFor={inputId}>
-                      {t[FIELD_LABEL_KEYS[id]]}
-                    </label>
-                    <input
-                      id={inputId}
-                      className="ss-field-control inv-field-input"
-                      data-field={id}
-                      data-flagged={flagged[id] ? "true" : undefined}
-                      value={values[id]}
-                      inputMode={id === "subtotal" || id === "tax" || id === "total" ? "decimal" : undefined}
-                      onChange={(event) => updateField(id, event.target.value)}
-                    />
+            <dl className="inv-readout">
+              {INVOICE_FIELDS.map((id) => (
+                <div key={id} className={flagged[id] ? "inv-readout-row is-flagged" : "inv-readout-row"}>
+                  <dt>{t[FIELD_LABEL_KEYS[id]]}</dt>
+                  <dd>
+                    {values[id] || "—"}
                     {flagged[id] ? <span className="flag inv-flag">{t.toolFlag}</span> : null}
-                  </div>
-                );
-              })}
-            </div>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="inv-items">
@@ -452,70 +447,16 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
             {lines.length === 0 ? (
               <p className="inv-hint">{t.toolNoItems}</p>
             ) : (
-              <ul className="inv-item-list">
+              <ul className="inv-readout-items">
                 {lines.map((line, index) => (
-                  <li key={index} className="inv-item" data-line-item="">
-                    <div className="inv-item-fields">
-                      <label className="ss-field-label" htmlFor={`${uid}-line-${index}-desc`}>
-                        {t.toolItemDescription}
-                        <input
-                          id={`${uid}-line-${index}-desc`}
-                          className="ss-field-control inv-line-input inv-line-desc"
-                          value={line.description}
-                          onChange={(event) => updateLine(index, "description", event.target.value)}
-                        />
-                      </label>
-                      <label className="ss-field-label" htmlFor={`${uid}-line-${index}-qty`}>
-                        {t.toolItemQuantity}
-                        <input
-                          id={`${uid}-line-${index}-qty`}
-                          className="ss-field-control inv-line-input"
-                          value={line.quantity}
-                          onChange={(event) => updateLine(index, "quantity", event.target.value)}
-                        />
-                      </label>
-                      <label className="ss-field-label" htmlFor={`${uid}-line-${index}-unit`}>
-                        {t.toolItemUnitPrice}
-                        <input
-                          id={`${uid}-line-${index}-unit`}
-                          className="ss-field-control inv-line-input"
-                          inputMode="decimal"
-                          value={line.unit_price}
-                          onChange={(event) => updateLine(index, "unit_price", event.target.value)}
-                        />
-                      </label>
-                      <label className="ss-field-label" htmlFor={`${uid}-line-${index}-amount`}>
-                        {t.toolItemAmount}
-                        <input
-                          id={`${uid}-line-${index}-amount`}
-                          className="ss-field-control inv-line-input"
-                          inputMode="decimal"
-                          value={line.amount}
-                          onChange={(event) => updateLine(index, "amount", event.target.value)}
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        className="ss-secondary inv-mini"
-                        aria-label={t.toolRemoveItem}
-                        onClick={() => removeLine(index)}
-                      >
-                        {t.toolRemoveItem}
-                      </button>
-                    </div>
+                  <li key={index}>
+                    {line.description || t.toolItemDescription}
+                    {" · "}
+                    {line.quantity || "—"} × {line.unit_price || "—"} = {line.amount || "—"}
                   </li>
                 ))}
               </ul>
             )}
-            <button type="button" className="ss-secondary inv-mini" onClick={addLine}>
-              {t.toolAddItem}
-            </button>
-          </div>
-
-          <div className="inv-verdict-wrap">
-            <p className="inv-verdict double-rule">
-              {verdictLine}
-            </p>
           </div>
 
           <div className="inv-csv">
@@ -528,11 +469,101 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
               <button type="button" className="ss-primary inv-download" data-tool-download="" onClick={downloadCsv}>
                 {t.toolDownloadCsv}
               </button>
-              <button type="button" className="ss-secondary inv-mini" onClick={reset}>
-                {t.toolReset}
-              </button>
             </div>
           </div>
+
+          <details className="inv-more">
+            <summary>{t.toolMoreOptions}</summary>
+            <div className="inv-more-body">
+              <div className="inv-field-grid">
+                {INVOICE_FIELDS.map((id) => {
+                  const inputId = `${uid}-field-${id}`;
+                  return (
+                    <div key={id} className={flagged[id] ? "inv-field is-flagged" : "inv-field"}>
+                      <label className="ss-field-label" htmlFor={inputId}>
+                        {t[FIELD_LABEL_KEYS[id]]}
+                      </label>
+                      <input
+                        id={inputId}
+                        className="ss-field-control inv-field-input"
+                        data-field={id}
+                        data-flagged={flagged[id] ? "true" : undefined}
+                        value={values[id]}
+                        inputMode={id === "subtotal" || id === "tax" || id === "total" ? "decimal" : undefined}
+                        onChange={(event) => updateField(id, event.target.value)}
+                      />
+                      {flagged[id] ? <span className="flag inv-flag">{t.toolFlag}</span> : null}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {lines.length > 0 ? (
+                <ul className="inv-item-list">
+                  {lines.map((line, index) => (
+                    <li key={index} className="inv-item" data-line-item="">
+                      <div className="inv-item-fields">
+                        <label className="ss-field-label" htmlFor={`${uid}-line-${index}-desc`}>
+                          {t.toolItemDescription}
+                          <input
+                            id={`${uid}-line-${index}-desc`}
+                            className="ss-field-control inv-line-input inv-line-desc"
+                            value={line.description}
+                            onChange={(event) => updateLine(index, "description", event.target.value)}
+                          />
+                        </label>
+                        <label className="ss-field-label" htmlFor={`${uid}-line-${index}-qty`}>
+                          {t.toolItemQuantity}
+                          <input
+                            id={`${uid}-line-${index}-qty`}
+                            className="ss-field-control inv-line-input"
+                            value={line.quantity}
+                            onChange={(event) => updateLine(index, "quantity", event.target.value)}
+                          />
+                        </label>
+                        <label className="ss-field-label" htmlFor={`${uid}-line-${index}-unit`}>
+                          {t.toolItemUnitPrice}
+                          <input
+                            id={`${uid}-line-${index}-unit`}
+                            className="ss-field-control inv-line-input"
+                            inputMode="decimal"
+                            value={line.unit_price}
+                            onChange={(event) => updateLine(index, "unit_price", event.target.value)}
+                          />
+                        </label>
+                        <label className="ss-field-label" htmlFor={`${uid}-line-${index}-amount`}>
+                          {t.toolItemAmount}
+                          <input
+                            id={`${uid}-line-${index}-amount`}
+                            className="ss-field-control inv-line-input"
+                            inputMode="decimal"
+                            value={line.amount}
+                            onChange={(event) => updateLine(index, "amount", event.target.value)}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          className="ss-secondary inv-mini"
+                          aria-label={t.toolRemoveItem}
+                          onClick={() => removeLine(index)}
+                        >
+                          {t.toolRemoveItem}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <button type="button" className="ss-secondary inv-mini" onClick={addLine}>
+                {t.toolAddItem}
+              </button>
+              <div className="inv-result-actions">
+                <button type="button" className="ss-secondary inv-mini" onClick={reset}>
+                  {t.toolReset}
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
       ) : null}
     </div>

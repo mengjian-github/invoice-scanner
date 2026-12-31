@@ -2,7 +2,7 @@
   "title": "Invoice OCR: How It Reads a Scanned Invoice, and Where It Fails",
   "description": "How invoice OCR reads scanned and photographed invoices, which fields fail most often, how confidence flags work, and how to test it on your own invoice in the browser.",
   "h1": "Invoice OCR: how it reads a scanned invoice and where it fails",
-  "heroText": "Invoice OCR is the step that turns a photographed or scanned invoice into text a program can read. This page explains how that reading works, which fields survive it and which do not, and lets you run your own invoice through the reader above to see the confidence flag on every field before you trust a single number.",
+  "heroText": "Invoice OCR is the step that turns a photographed or scanned invoice into text a program can read. This page explains how that reading works, which fields survive it and which do not, and and you can run your own invoice through the scanner on the home page to see the confidence flag on every field before you trust a single number.",
   "ctas": [
     {
       "label": "Read my invoice",
@@ -237,7 +237,7 @@
     {
       "id": "try-it",
       "title": "Try it on your own invoice",
-      "body": "The reader at the top of this page takes a PDF, a JPG or a PNG — a scan, a phone photo or a born-digital file — and shows the recognised text, the confidence flag on each field, and whether subtotal plus tax equals the total. Drop your own invoice in, no sign-up and nothing uploaded; when the fields look right, export them as CSV. If the scan is too poor to read, you get a restore step rather than a substitute sample. When the fields are checked, [convert the invoice to CSV](/invoice-to-csv/) with the same documented columns.",
+      "body": "The [invoice scanner](/#tool) takes a PDF, a JPG or a PNG — a scan, a phone photo or a born-digital file — and shows the recognised text, the confidence flag on each field, and whether subtotal plus tax equals the total. Drop your own invoice in, no sign-up and nothing uploaded; when the fields look right, export them as CSV. If the scan is too poor to read, you get a restore step rather than a substitute sample. When the fields are checked, [convert the invoice to CSV](/invoice-to-csv/) with the same documented columns.",
       "steps": [
         {
           "title": "Give it a page you actually want read",

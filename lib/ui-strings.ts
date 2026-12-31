@@ -27,11 +27,11 @@ const primary = {
 
   // Workbench: inputs
   toolFileLabel: "Invoice file (PDF, JPG or PNG)",
-  toolFileHint: "PDF, JPG or PNG, up to 20 MB. Read on this device.",
+  toolFileHint: "PDF, JPG or PNG, up to 20 MB.",
   toolChooseFile: "Choose invoice file",
   toolDropHere: "Drop the invoice here, or choose a file",
   toolTextLabel: "Recognised invoice text",
-  toolTextHint: "One labelled line per field, then one “Item: description | quantity | unit price | amount” line per row.",
+  toolTextHint: "One labelled line per field, then one “Item:” line per row.",
   toolTextPlaceholder: "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00",
   toolFileReady: "{name} · {size}",
   toolRemoveFile: "Remove file",
@@ -39,7 +39,7 @@ const primary = {
   toolStartRead: "Read the invoice",
   toolStartAgain: "Read again",
   toolWorking: "Reading invoice…",
-  toolStatusIdle: "Add an invoice file or paste its recognised text, then press Read the invoice.",
+  toolStatusIdle: "Add an invoice or paste its text, then read it.",
   toolStatusFile: "{name} is ready to read.",
   toolStatusWorking: "Reading {name}…",
   toolStatusResult: "{rows} data rows · {columns} columns. {verdict}",
@@ -86,6 +86,7 @@ const primary = {
   toolEditText: "Edit text",
   toolPrivacyLine: "Files stay on this device; nothing is uploaded.",
   toolOutputTitle: "Result",
+  toolMoreOptions: "More options",
   toolResultEmpty: "Fields and the totals check appear here once the invoice is read.",
 
   // Contact form
