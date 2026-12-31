@@ -30,11 +30,105 @@ const PAGES = ["/", "/invoice-to-csv/", "/invoice-ocr/", "/pricing/", "/contact/
 const result = {
   controls: [],
   downloads: [],
+  realInput: [],
   share: undefined,
   overflow: [],
   consoleErrors: [],
   failedRequests: [],
 };
+
+function loadFixture() {
+  const manifestPath = process.env.SHIPSITE_FIXTURES;
+  if (!manifestPath) return null;
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const assignment = (manifest.assignments || []).find((a) => a.input === "invoice-text");
+    if (!assignment) return null;
+    const fixture = (manifest.fixtures || {})[assignment.fixture];
+    if (!fixture) return null;
+    const full = [manifest.dir, fixture.file].filter(Boolean).join("/");
+    const text = fs.readFileSync(full, "utf8");
+    if (!text.trim()) return null;
+    return { id: assignment.fixture, text, words: fixture.truth?.words ?? null };
+  } catch {
+    return null;
+  }
+}
+
+// The real, full-size fixture assigned to the tool: paste the whole file, run,
+// check the tool finishes with a readable result (or a clear, honest state),
+// never an error, and a CSV of the expected shape.
+async function runRealInput(page, fixture) {
+  await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 45000 });
+  const started = Date.now();
+  const area = page.locator('[data-tool-input="invoice-text"]');
+  await area.waitFor({ state: "visible", timeout: 15000 });
+  await area.fill(fixture.text);
+  await page.locator("[data-tool-run]").first().click();
+
+  let finished = false;
+  let lastDetail = "";
+  const deadline = started + 8 * 60 * 1000;
+  while (Date.now() < deadline) {
+    const state = await page.evaluate(() => {
+      const root = document.querySelector("[data-state]");
+      const out = document.querySelector("[data-tool-output]");
+      return {
+        state: root ? root.getAttribute("data-state") : null,
+        out: out ? (out.textContent || "").trim().slice(0, 120) : "",
+      };
+    });
+    lastDetail = `state=${state.state} out=${state.out}`;
+    if (state.state === "success" || state.state === "error") {
+      finished = true;
+      break;
+    }
+    await page.waitForTimeout(1500);
+  }
+
+  const seconds = Math.round((Date.now() - started) / 1000);
+  const outcome = await page.evaluate(() => {
+    const root = document.querySelector("[data-state]");
+    const out = document.querySelector("[data-tool-output]");
+    const fields = {};
+    document.querySelectorAll("[data-field]").forEach((el) => {
+      fields[el.getAttribute("data-field")] = el.value;
+    });
+    return {
+      state: root ? root.getAttribute("data-state") : null,
+      error: root ? root.getAttribute("data-error") : null,
+      out: out ? (out.textContent || "").trim() : "",
+      fields,
+      flagged: document.querySelectorAll("[data-flagged='true']").length,
+    };
+  });
+
+  let csvOk = false;
+  const dl = page.locator("[data-tool-download]").first();
+  if (await dl.count()) {
+    const [download] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), dl.click()]);
+    const path = await download.path();
+    const content = fs.readFileSync(path, "utf8");
+    const lines = content.split(/\r?\n/).filter((l) => l.length > 0);
+    csvOk = lines.length >= 2 && /vendor/i.test(lines[0]) && fs.statSync(path).size > 60;
+    result.downloads.push({ name: "csv-real-fixture", ok: csvOk, type: "text/csv", bytes: fs.statSync(path).size });
+  }
+
+  // The prose fixture carries no invoice labels: the honest outcome is a
+  // result screen with the missing fields flagged, never an error page.
+  const ok = finished && outcome.state === "success" && outcome.out.length > 0 && csvOk;
+  result.realInput.push({
+    tool: "invoice-scan",
+    fixtures: [fixture.id],
+    ok,
+    finished,
+    seconds,
+    detail:
+      outcome.state === "success"
+        ? `result "${outcome.out.slice(0, 70)}", ${outcome.flagged} fields flagged, CSV ${csvOk ? "ok" : "missing"}`
+        : lastDetail,
+  });
+}
 
 function fail(msg) {
   result.consoleErrors.push(msg);
@@ -153,6 +247,12 @@ async function main() {
       await checkOverflow(desktop.page, "desktop");
     }
 
+    // Real full-size fixture first (Chromium only: the manifest is served there).
+    if (BROWSER === "chromium") {
+      const fixture = loadFixture();
+      if (fixture) await runRealInput(desktop.page, fixture);
+    }
+
     // Core job on home.
     await desktop.page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 45000 });
     await runCoreJob(desktop.page, "desktop");
@@ -253,7 +353,8 @@ async function main() {
     result.consoleErrors.length === 0 &&
     result.failedRequests.length === 0 &&
     result.controls.every((c) => c.ok) &&
-    result.downloads.every((d) => d.ok);
+    result.downloads.every((d) => d.ok) &&
+    result.realInput.every((r) => r.ok);
   const line = { ok, ...result };
   if (line.share === undefined) delete line.share;
   console.log("VERIFY_LIVE " + JSON.stringify(line));
