@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 
+import { uiStringsFor } from "@/lib/ui-strings";
+
+const t = uiStringsFor("en");
+
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -11,23 +15,27 @@ export function ContactForm() {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
+    if (!email.trim() || !message.trim()) {
+      setStatus(t.contactInvalid);
+      return;
+    }
     setBusy(true);
-    setStatus("Sending your message…");
+    setStatus(t.contactSending);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message }),
+        body: JSON.stringify({ email, message, path: "/contact/" }),
       });
       const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
       if (response.ok && data?.ok) {
-        setStatus("Your message was stored and will be read. We reply to the email address you gave.");
+        setStatus(t.contactSent);
         setMessage("");
       } else {
-        setStatus("Your message could not be stored just now. Check your connection and try again.");
+        setStatus(t.contactFailed);
       }
     } catch {
-      setStatus("Your message could not be stored just now. Check your connection and try again.");
+      setStatus(t.contactFailed);
     } finally {
       setBusy(false);
     }
@@ -36,7 +44,7 @@ export function ContactForm() {
   return (
     <form className="ss-contact-form" data-shipsite-contact onSubmit={onSubmit}>
       <label className="ss-field">
-        <span>Your email</span>
+        <span>{t.contactEmailLabel}</span>
         <input
           type="email"
           name="email"
@@ -48,18 +56,19 @@ export function ContactForm() {
         />
       </label>
       <label className="ss-field">
-        <span>Message</span>
+        <span>{t.contactMessage}</span>
         <textarea
           name="message"
           required
           rows={6}
+          placeholder={t.contactMessagePlaceholder}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="ss-field-control"
         />
       </label>
       <button type="submit" className="ss-primary" aria-busy={busy ? "true" : undefined} disabled={busy}>
-        Send message
+        {busy ? t.contactSending : t.contactSend}
       </button>
       <p className="ss-contact-status" data-shipsite-status role="status" aria-live="polite">
         {status}

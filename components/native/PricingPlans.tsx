@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "../../lib/site-config";
 
 type Plan = {
@@ -118,10 +118,69 @@ const YEARLY: Plan[] = [
   },
 ];
 
+function PlanSet({ plans, show, salesOpen }: { plans: Plan[]; show: boolean; salesOpen: boolean }) {
+  const periodKey = plans === MONTHLY ? "monthly" : "yearly";
+  return (
+    <div className="ss-plans" data-period={periodKey} hidden={!show}>
+      {plans.map((plan) => (
+        <article className={`ss-plan${plan.featured ? " ss-plan-featured" : ""}`} key={plan.id}>
+          <h3 className="ss-plan-name">{plan.name}</h3>
+          <p className="ss-plan-price">
+            <span className="ss-plan-amount">{plan.price}</span>
+            <span className="ss-plan-period">{plan.period}</span>
+          </p>
+          {plan.per ? <p className="ss-plan-per">{plan.per}</p> : null}
+          <ul className="ss-plan-list">
+            {plan.includes.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          {plan.checkout && salesOpen ? (
+            <a
+              className={plan.featured ? "ss-primary ss-plan-cta" : "ss-secondary ss-plan-cta"}
+              href={plan.checkout}
+              data-shipsite-checkout
+              data-product={plan.product ?? undefined}
+              data-shipsite-cta
+              data-shipsite-moment="page"
+              data-shipsite-offer={plan.id}
+            >
+              {`Choose ${plan.name}`}
+            </a>
+          ) : plan.id === "free" ? (
+            <a className="ss-secondary ss-plan-cta" href="/#tool">
+              Scan one invoice free
+            </a>
+          ) : null}
+          {plan.note ? <p className="ss-plan-note">{plan.note}</p> : null}
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function PricingPlans() {
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
-  const plans = period === "monthly" ? MONTHLY : YEARLY;
-  const salesOpen = siteConfig.publicSalesAllowed !== false;
+  const [statusReady, setStatusReady] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((status) => {
+        if (!alive || !status) return;
+        if (status.keysBound === false || status.mode === "setup" || status.ready === false) {
+          setStatusReady(false);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const salesOpen = siteConfig.publicSalesAllowed !== false && statusReady;
+
   return (
     <div className="ss-plans-wrap">
       <div className="ss-billing-toggle" role="group" aria-label="Billing period">
@@ -142,39 +201,8 @@ export function PricingPlans() {
           Yearly
         </button>
       </div>
-      <div className="ss-plans">
-        {plans.map((plan) => (
-          <article className={`ss-plan${plan.featured ? " ss-plan-featured" : ""}`} key={plan.id}>
-            <h3 className="ss-plan-name">{plan.name}</h3>
-            <p className="ss-plan-price">
-              <span className="ss-plan-amount">{plan.price}</span>
-              <span className="ss-plan-period">{plan.period}</span>
-            </p>
-            {plan.per ? <p className="ss-plan-per">{plan.per}</p> : null}
-            <ul className="ss-plan-list">
-              {plan.includes.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-            {plan.checkout && salesOpen ? (
-              <a
-                className={plan.featured ? "ss-primary ss-plan-cta" : "ss-secondary ss-plan-cta"}
-                href={plan.checkout}
-                data-shipsite-checkout
-                data-product={plan.product ?? undefined}
-                data-shipsite-cta
-                data-shipsite-moment="page"
-                data-shipsite-offer={plan.id}
-              >
-                {plan.id === "free" ? "Start free" : `Choose ${plan.name}`}
-              </a>
-            ) : plan.id === "free" ? (
-              <a className="ss-secondary ss-plan-cta" href="/#tool">Scan one invoice free</a>
-            ) : null}
-            {plan.note ? <p className="ss-plan-note">{plan.note}</p> : null}
-          </article>
-        ))}
-      </div>
+      <PlanSet plans={MONTHLY} show={period === "monthly"} salesOpen={salesOpen} />
+      <PlanSet plans={YEARLY} show={period === "yearly"} salesOpen={salesOpen} />
     </div>
   );
 }

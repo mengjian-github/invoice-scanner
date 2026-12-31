@@ -25,7 +25,7 @@ type Props = {
   /** The text the tool opens with (the first acceptance sample), so the first click runs. */
   initialText: string;
   /** A sample's text, loaded when the visitor presses "Try this sample". */
-  samples?: Array<{ id: string; text: string }>;
+  samples?: Array<{ id: string; label?: string; text: string }>;
 };
 
 type ToolState = "idle" | "working" | "success" | "error";
@@ -286,7 +286,6 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
       data-operation="tool-spec"
       data-state={state}
       data-error={errorState ? errorCode : undefined}
-      data-shipsite-manual-tasks="false"
     >
       <div className="inv-pane inv-pane-input">
         <div
@@ -393,10 +392,33 @@ export function InvoiceWorkbench({ capability, t, initialText, samples = [] }: P
             {t.toolUndo}
           </button>
         ) : null}
+        {samples.length > 0 ? (
+          <div className="inv-samples" data-shipsite-sample="true">
+            {samples.map((sample) => (
+              <button
+                key={sample.id}
+                type="button"
+                className="ss-link inv-sample"
+                data-inv-sample={sample.id}
+                onClick={() => {
+                  window.dispatchEvent(
+                    new CustomEvent("ss:invoice-sample", { detail: { text: sample.text } }),
+                  );
+                }}
+              >
+                {sample.label ?? t.toolSampleAction}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {resultVisible ? (
-        <div className="inv-pane inv-pane-result" ref={resultRef}>
+        <div
+          className="inv-pane inv-pane-result"
+          ref={resultRef}
+          data-shipsite-sample={lastSample !== null ? "true" : undefined}
+        >
           <div className="inv-fields">
             <h3 className="inv-subhead">{t.toolFieldsTitle}</h3>
             <div className="inv-field-grid">

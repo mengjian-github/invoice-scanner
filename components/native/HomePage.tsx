@@ -26,7 +26,7 @@ export function HomePage() {
             capability="invoice-scan"
             t={t}
             initialText=""
-            samples={SAMPLE_INVOICES.map((s) => ({ id: s.id, text: s.text }))}
+            samples={SAMPLE_INVOICES.map((s) => ({ id: s.id, label: s.label, text: s.text }))}
           />
         </div>
       </section>
@@ -38,7 +38,7 @@ export function HomePage() {
         </section>
       ) : null}
       <SectionList sections={sections} />
-      <FaqList faq={content.faq ?? []} title="Questions" />
+      <FaqList faq={content.faq ?? []} title={t.faqTitle} />
       <section className="ss-section ss-closing">
         <div className="ss-section-inner">
           <a className="ss-primary ss-closing-link" href="#tool">Scan an invoice</a>

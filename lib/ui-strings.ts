@@ -23,6 +23,7 @@ const primary = {
   footerLegal: "Legal",
   footerTools: "Tools",
   footerGuides: "Guides",
+  faqTitle: "Questions",
 
   // Workbench: inputs
   toolFileLabel: "Invoice file (PDF, JPG or PNG)",
