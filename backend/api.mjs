@@ -144,24 +144,133 @@ async function handleContact(request, env) {
   } catch { return json({ error: "storage_failed" }, 503); }
 }
 
+// ---- site events ----------------------------------------------------------
+// Measurement contract (owner-accounts.md "Events"): accepted browser events go
+// to shipsite_events as evt_ + 16 lower hex; server-only events are written by
+// this Worker as evs_ + 16 lower hex. Legacy shipsite_site_events rows stay
+// untouched.
+const SERVER_EVENT_NAMES = new Set([
+  "purchase", "refund", "paid_task", "checkout_started",
+  "checkout_completed", "checkout_error", "checkout_expired", "payment_failed",
+]);
+// Attribution values carried from the page through checkout metadata.
+const EVENT_REF_RE = /^[0-9a-f]{16}$/;
+const EVENT_TOKEN_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+const EVENT_MOMENTS = new Set(["wait", "limit", "result", "export", "return", "page"]);
+
+function cleanToken(value) {
+  return typeof value === "string" && EVENT_TOKEN_RE.test(value) ? value : "";
+}
+
+function cleanMoment(value) {
+  return typeof value === "string" && EVENT_MOMENTS.has(value) ? value : "";
+}
+
+function cleanRef(value) {
+  return typeof value === "string" && EVENT_REF_RE.test(value) ? value : "";
+}
+
+function eventAttribution(meta, fallbackOfferId) {
+  const out = {};
+  const offer = cleanToken(meta?.shipsite_offer) || cleanToken(fallbackOfferId);
+  if (offer) out.offer_id = offer;
+  const variant = cleanToken(meta?.shipsite_variant);
+  if (variant) out.variant = variant;
+  const moment = cleanMoment(meta?.shipsite_moment);
+  if (moment) out.moment = moment;
+  const ref = cleanRef(meta?.shipsite_ref);
+  if (ref) out.ref = ref;
+  return out;
+}
+
+function probeFlag(request) {
+  const raw = request.headers.get("x-shipsite-probe");
+  if (!raw) return {};
+  const v = raw.trim().toLowerCase();
+  return v === "0" || v === "false" ? {} : { probe: 1 };
+}
+// lib/site-config.json runtimePrivacy.analytics is "aggregate": never retain
+// sid, attempt_id or a checkout reference in stored events.
+const EVENTS_AGGREGATE_ONLY = true;
+
+function eventHex(bytes) {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return hex(buf);
+}
+
+async function orderIdDigest(value) {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(String(value)));
+  const bytes = new Uint8Array(digest);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function cleanEventProps(input, max = 16) {
+  const out = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return out;
+  for (const [key, value] of Object.entries(input)) {
+    if (Object.keys(out).length >= max) break;
+    if (!/^[a-z][a-z0-9_]{0,31}$/.test(key)) continue;
+    if (typeof value === "string") out[key] = value.slice(0, 120);
+    else if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
+    else if (typeof value === "boolean") out[key] = value;
+  }
+  return out;
+}
+
+async function insertSiteEvent(env, { id, name, path, props, occurredAt, sid = null }) {
+  if (!env?.DB) return false;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)"
+    ).bind(id, name, path, JSON.stringify(props).slice(0, 2000), occurredAt, sid).run();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function recordServerEvent(env, name, props, { path = "/", occurredAt } = {}) {
+  const clean = cleanEventProps(props);
+  if (env?.SHIPSITE_EVENT_VERSION && !clean.site_version_id) {
+    clean.site_version_id = String(env.SHIPSITE_EVENT_VERSION).slice(0, 120);
+  }
+  return insertSiteEvent(env, {
+    id: "evs_" + eventHex(8),
+    name,
+    path,
+    props: clean,
+    occurredAt: occurredAt || new Date().toISOString(),
+    sid: null,
+  });
+}
+
 async function handleSiteEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
   if (!rateLimit(`events:${clientIp(request)}`, 200, 60 * 1000)) return json({ error: "rate_limited" }, 429);
   const parsed = await readJson(request, 64 * 1024);
   if (parsed.error) return json({ error: parsed.error }, parsed.status);
   const body = parsed.value;
-  const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
+  const name = typeof body.name === "string" ? body.name.trim() : "";
   if (!name) return json({ error: "name_required" }, 400);
+  if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json({ error: "invalid_name" }, 400);
+  if (SERVER_EVENT_NAMES.has(name)) return json({ error: "server_event_name" }, 400);
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/";
-  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? { ...body.props } : {};
-  // Never retain identifiers in stored event props.
-  delete props.sid; delete props.attempt_id; delete props.checkout_ref;
-  if (env.DB) {
-    try {
-      await env.DB.prepare("INSERT INTO shipsite_site_events (name,path,props,created_at) VALUES (?,?,?,?)")
-        .bind(name, path, JSON.stringify(props).slice(0, 4000), new Date().toISOString()).run();
-    } catch { /* events are best-effort */ }
-  }
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? { ...body.props } : {};
+  // Never retain identifiers or checkout references in stored event props.
+  delete rawProps.sid; delete rawProps.attempt_id; delete rawProps.checkout_ref;
+  const props = cleanEventProps(rawProps);
+  const occurredAt = new Date().toISOString();
+  await insertSiteEvent(env, {
+    id: "evt_" + eventHex(8),
+    name,
+    path,
+    props,
+    occurredAt,
+    sid: EVENTS_AGGREGATE_ONLY ? null : (typeof body.sid === "string" ? body.sid.slice(0, 80) : null),
+  });
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 
@@ -412,6 +521,25 @@ export async function fulfillStripeEvent(event, env) {
       subscriptionId: session.subscription || null,
       status: "active",
     });
+    const paidCents = amountTotal !== null ? amountTotal : order.amount_cents;
+    const paidUsd = Math.round(Number(paidCents || 0)) / 100;
+    const meta = session.metadata || {};
+    const attribution = eventAttribution(meta, order.offer_id);
+    const orderDigest = sessionId ? await orderIdDigest(sessionId) : null;
+    const testFlag = paymentEnv(env).mode === "test" ? { test: true } : {};
+    await recordServerEvent(env, "checkout_completed", {
+      plan: order.tier_id,
+      amount_usd: paidUsd,
+      ...testFlag,
+    });
+    await recordServerEvent(env, "purchase", {
+      plan: order.tier_id,
+      amount_usd: paidUsd,
+      provider: "stripe",
+      order_id: orderDigest,
+      ...attribution,
+      ...testFlag,
+    });
     await recordEvent(env, event.id, type);
     return { received: true };
   }
@@ -449,6 +577,15 @@ export async function fulfillStripeEvent(event, env) {
       await grantEntitlement(env, {
         subject, userId: order.user_id || null, email: order.user_email || order.customer_email || null,
         tierId: "free", billingPeriod: null, orderId: order.id, subscriptionId: order.provider_subscription_id || null, status: "refunded",
+      });
+      const refundCents = Number.isFinite(Number(charge.amount_refunded)) ? Number(charge.amount_refunded) : order.amount_cents;
+      await recordServerEvent(env, "refund", {
+        plan: order.tier_id,
+        amount_usd: Math.round(Number(refundCents || 0)) / 100,
+        provider: "stripe",
+        order_id: order.checkout_session_id ? await orderIdDigest(order.checkout_session_id) : null,
+        ...(order.offer_id ? { offer_id: order.offer_id } : {}),
+        ...(paymentEnv(env).mode === "test" ? { test: true } : {}),
       });
     }
     await recordEvent(env, refundId, type);
@@ -533,6 +670,17 @@ async function handlePay(request, env, url, pathname) {
     }
     const priceEnvKey = `PAYMENT_PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}`;
     const configuredPrice = env[priceEnvKey] || "";
+    const attribution = eventAttribution({
+      shipsite_offer: url.searchParams.get("offer") || "",
+      shipsite_variant: url.searchParams.get("variant") || "",
+      shipsite_moment: url.searchParams.get("moment") || "",
+      shipsite_ref: url.searchParams.get("sfr") || "",
+    }, tier.offerId || "");
+    const attributionMeta = {};
+    if (attribution.offer_id) attributionMeta.shipsite_offer = attribution.offer_id;
+    if (attribution.variant) attributionMeta.shipsite_variant = attribution.variant;
+    if (attribution.moment) attributionMeta.shipsite_moment = attribution.moment;
+    if (attribution.ref) attributionMeta.shipsite_ref = attribution.ref;
     const params = {
       mode: "subscription",
       success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -540,8 +688,8 @@ async function handlePay(request, env, url, pathname) {
       client_reference_id: user?.id || orderId,
       customer_email: user?.email || undefined,
       allow_promotion_codes: "true",
-      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId },
-      subscription_data: { metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId } },
+      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId, ...attributionMeta },
+      subscription_data: { metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier.id, order_id: orderId, ...attributionMeta } },
     };
     const regularCents = Math.round(Number(tier.price) * 100);
     if (configuredPrice) {
@@ -564,8 +712,10 @@ async function handlePay(request, env, url, pathname) {
     // single-use coupon; the subscription renews at the regular price.
     const wantsIntro = tier.introPrice != null && Math.round(Number(tier.introPrice) * 100) < regularCents
       && url.searchParams.get("offer") === PRICING_ENTRY_OFFER_ID;
+    let checkoutCents = regularCents;
     if (wantsIntro) {
       const introCents = Math.round(Number(tier.introPrice) * 100);
+      checkoutCents = introCents;
       const coupon = await stripeRequest(env, "/coupons", {
         duration: "once",
         amount_off: regularCents - introCents,
@@ -598,6 +748,17 @@ async function handlePay(request, env, url, pathname) {
     const sessionId = created.data.id;
     if (env.DB && sessionId) {
       await env.DB.prepare("UPDATE shipsite_orders SET checkout_session_id=?, updated_at=? WHERE id=?").bind(sessionId, new Date().toISOString(), orderId).run().catch(() => {});
+    }
+    // checkout_started is server-only and recorded after the provider session exists.
+    if (sessionId) {
+      await recordServerEvent(env, "checkout_started", {
+        plan: tier.id,
+        amount_usd: Math.round(Number(checkoutCents || 0)) / 100,
+        provider: "stripe",
+        order_id: await orderIdDigest(sessionId),
+        ...attribution,
+        ...(pay.mode === "test" ? { test: true } : {}),
+      });
     }
     return new Response(null, { status: 303, headers: { Location: created.data.url, "Cache-Control": "no-store" } });
   }
@@ -684,6 +845,8 @@ CREATE TABLE IF NOT EXISTS shipsite_batches (id TEXT PRIMARY KEY, subject TEXT N
 CREATE INDEX IF NOT EXISTS idx_shipsite_batches_subject ON shipsite_batches(subject, batch_id);
 CREATE TABLE IF NOT EXISTS shipsite_exports (id TEXT PRIMARY KEY, subject TEXT NOT NULL, batch_id TEXT NOT NULL, manifest TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS shipsite_site_events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, path TEXT, props TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT);
+CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_time ON shipsite_events(name, occurred_at);
 `;
 const schemaReady = new WeakMap();
 
