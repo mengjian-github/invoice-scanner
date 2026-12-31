@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-31 · Invoice Scanner 的视觉母题是“复写单据台”：复写粉场 #F392A6 + 纸白工单 #FFFBF4 + 车红 #9C1236，签名元素是“合计双划线”，旗标是金丝雀黄 #F6D75A/ #F9E39B。 — why: 母题取自无碳复写发票的粉色记账联与会计“合计下双划线”，三个颜色就是三联纸的颜色；后续页面不得换一套色或加圆角卡片。 (from run_c02ed136-c67)
 
 ## Open issues
+- 2026-12-31 · Pending at hand-in (blocked only by cf_included_quota on every run_command/verify_live): run `npx wrangler d1 migrations apply DB --env preview --remote` and `--env production --remote`, then `verify_live` (dev deploy un — why: Quota exhausted at the end of run 31; tree itself passes run_build_check (turn 30). (from run_738fceef-e90)
 - 2026-12-31 · wrangler.toml still carries PENDING_DB_ID / PENDING_PREVIEW_DB_ID for the DB binding; the D1 databases were never created and migrations/0001_init.sql is unapplied, so the first deploy will fail until `npx wrangler d1 cr — why: run_command was refused with cf_included_quota on every turn of the build run, so no wrangler CLI command (d1 list/create, deploy, verify_live) could execute. (from run_738fceef-e90)
 
 ## Lessons

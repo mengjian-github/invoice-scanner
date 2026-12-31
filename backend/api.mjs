@@ -494,8 +494,12 @@ async function handlePay(request, env, url, pathname) {
     const raw = await request.text();
     const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || "";
     const signature = request.headers.get("stripe-signature") || "";
-    if (!secret) return json({ error: "webhook_not_configured" }, 503);
-    if (!(await verifyStripeSignature(signature, raw, secret))) return json({ error: "invalid_signature" }, 400);
+    // Verify the signature on the original request before anything else. With no
+    // signing secret the delivery is unverifiable: stop without granting access,
+    // recording a delivery or acknowledging success, and answer 400 (a refusal),
+    // never a 5xx the provider would retry.
+    const verified = secret ? await verifyStripeSignature(signature, raw, secret) : false;
+    if (!verified) return json({ error: "invalid_signature" }, 400);
     let event;
     try { event = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
     if (!event || typeof event !== "object" || typeof event.id !== "string") return json({ error: "invalid_event" }, 400);

@@ -6,1005 +6,383 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Invoice Scanner — Free Invoice to CSV, No Upload or Signup",
-    "description": "Scan a PDF, JPG or PNG invoice in your browser. Edit vendor, invoice number, tax, total and line items, check the totals, download CSV. No upload, no signup.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Scanner",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "618767a673533ceabab81883b68ba2d6a42d08893b042d57f0c4ad5fb76c0cd1",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c403a536dc3789a6754830072133fac9b99936be94c2ba2501d9aab7db32ddda",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/invoice-to-csv/",
-    "contentKey": "invoice-to-csv",
-    "title": "Invoice to CSV — Free Converter With Documented Columns",
-    "description": "Convert a PDF or photo invoice to CSV in your browser. Documented columns for vendor, invoice number, dates, currency, tax, total and line items. Review, then download.",
-    "index": true,
-    "canonical": "/invoice-to-csv/",
-    "navLabel": "Invoice to CSV",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/invoice-to-csv/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6ff84dc79997fddbf178c2f3c6ec65b2d43c2b098ca89d9c3b20b476714340b7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3789bfcf007647b596f68a5e033978f33bb930f673c9b5b88c913cc8b0b5b3c0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/invoice-ocr/",
-    "contentKey": "invoice-ocr",
-    "title": "Invoice OCR: How It Reads a Scanned Invoice, and Where It Fails",
-    "description": "How invoice OCR reads scanned and photographed invoices, which fields fail most often, how confidence flags work, and how to test it on your own invoice in the browser.",
-    "index": true,
-    "canonical": "/invoice-ocr/",
-    "navLabel": "Invoice OCR",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/invoice-ocr/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a9c197d220932de2e4724500a7f5ed82f96ce4f0ff2eec4c0337e78f5a2fa764",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e1027737716a2e3c178e07de358948215b8157e5972f064303a1d2454dfaf91a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Invoice Scanner pricing: free single invoice, Pro and Studio plans",
-    "description": "Free single-invoice extraction with no account. Pro and Studio add batch invoices, duplicate checks and merged Excel exports, billed monthly or yearly.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a108adfe288d6f15dd520827417e2113c4c49cd27a26f665bfb731a588ca93bd",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:eea83db4fd4bcecdc3667f8478c2f5fb8586d287131082a9702751b345519761",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Invoice Scanner: message form, what to include",
-    "description": "Send a message about a result that looks wrong, a missing feature, a paid plan or a privacy request. Tell us what to look for and we will reply to it.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact Invoice Scanner: message form, what to include",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3f8f6cf0c0b0fc867ad42cbcbafb2600da68733ff0dc3bb30600163aea4519e5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7c22065d67832d81106a693eaeaf7465f2511831baab80bf9f58411daf0bea89",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Invoice Scanner privacy policy: local processing, deletion requests",
-    "description": "What Invoice Scanner reads, where the work runs, what is kept, and how to ask for deletion. Your invoice files are processed in your browser.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Invoice Scanner privacy policy: local processing, deletion requests",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c7fd150c462c46c3b60858d6eb6e9c275d3cccffbe30df1267cff80f65302579",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9ee142244dce7b6ef9ffcfab90cd56d05d90af69ad910bea27dbcf35ae77f485",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Invoice Scanner terms of use: what the tool does and does not do",
-    "description": "The terms for using Invoice Scanner: independent site, no affiliation, results are a reading of the document and not accounting or tax advice.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Invoice Scanner terms of use: what the tool does and does not do",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "db3ce68c2ae9e941e9ed0f0910f36c2949f9817abd29f20b7ea5e8f244fbd982",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d9c3c739c8a9fc793264ca97fc5bac4427c2bddc4b95b8ed015acf5e847ca0fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Invoice Scanner cookies policy",
-    "description": "Invoice Scanner stores one necessary session cookie and remembers your billing view preference. No advertising or third-party tracking cookies are set.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Invoice Scanner cookies policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "59739fcbb36ca62966bec0b776c3a90e179d537efd2434898424bcc3ff2a4869",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:37126ff1a0592ed64f83a0ba8a1a5523afd1eb1e293ff8326d6087bb54730815",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Invoice Scanner refund and cancellation policy",
-    "description": "How to cancel a paid plan, when a refund is issued, and how to ask for one. The plan stays active to the end of the period you paid for.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Invoice Scanner refund and cancellation policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "765e3052358ba0e2b84d875746e395906746366ec3badc498ce1412a96ab45c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:77c3c2521b81f0dc641fe2915ea29e8b564e1083c958348f8206b782d3cca387",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Invoice Scanner — Free Invoice to CSV, No Upload or Signup",
+      "description": "Scan a PDF, JPG or PNG invoice in your browser. Edit vendor, invoice number, tax, total and line items, check the totals, download CSV. No upload, no signup.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Scanner",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "618767a673533ceabab81883b68ba2d6a42d08893b042d57f0c4ad5fb76c0cd1",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c403a536dc3789a6754830072133fac9b99936be94c2ba2501d9aab7db32ddda",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/invoice-to-csv/",
+      "contentKey": "invoice-to-csv",
+      "title": "Invoice to CSV — Free Converter With Documented Columns",
+      "description": "Convert a PDF or photo invoice to CSV in your browser. Documented columns for vendor, invoice number, dates, currency, tax, total and line items. Review, then download.",
+      "index": true,
+      "canonical": "/invoice-to-csv/",
+      "navLabel": "Invoice to CSV",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/invoice-to-csv/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6ff84dc79997fddbf178c2f3c6ec65b2d43c2b098ca89d9c3b20b476714340b7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3789bfcf007647b596f68a5e033978f33bb930f673c9b5b88c913cc8b0b5b3c0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/invoice-ocr/",
+      "contentKey": "invoice-ocr",
+      "title": "Invoice OCR: How It Reads a Scanned Invoice, and Where It Fails",
+      "description": "How invoice OCR reads scanned and photographed invoices, which fields fail most often, how confidence flags work, and how to test it on your own invoice in the browser.",
+      "index": true,
+      "canonical": "/invoice-ocr/",
+      "navLabel": "Invoice OCR",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/invoice-ocr/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a9c197d220932de2e4724500a7f5ed82f96ce4f0ff2eec4c0337e78f5a2fa764",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e1027737716a2e3c178e07de358948215b8157e5972f064303a1d2454dfaf91a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Invoice Scanner pricing: free single invoice, Pro and Studio plans",
+      "description": "Free single-invoice extraction with no account. Pro and Studio add batch invoices, duplicate checks and merged Excel exports, billed monthly or yearly.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a108adfe288d6f15dd520827417e2113c4c49cd27a26f665bfb731a588ca93bd",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eea83db4fd4bcecdc3667f8478c2f5fb8586d287131082a9702751b345519761",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Invoice Scanner: message form, what to include",
+      "description": "Send a message about a result that looks wrong, a missing feature, a paid plan or a privacy request. Tell us what to look for and we will reply to it.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact Invoice Scanner: message form, what to include",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3f8f6cf0c0b0fc867ad42cbcbafb2600da68733ff0dc3bb30600163aea4519e5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7c22065d67832d81106a693eaeaf7465f2511831baab80bf9f58411daf0bea89",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Invoice Scanner privacy policy: local processing, deletion requests",
+      "description": "What Invoice Scanner reads, where the work runs, what is kept, and how to ask for deletion. Your invoice files are processed in your browser.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Invoice Scanner privacy policy: local processing, deletion requests",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c7fd150c462c46c3b60858d6eb6e9c275d3cccffbe30df1267cff80f65302579",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9ee142244dce7b6ef9ffcfab90cd56d05d90af69ad910bea27dbcf35ae77f485",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Invoice Scanner terms of use: what the tool does and does not do",
+      "description": "The terms for using Invoice Scanner: independent site, no affiliation, results are a reading of the document and not accounting or tax advice.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Invoice Scanner terms of use: what the tool does and does not do",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "db3ce68c2ae9e941e9ed0f0910f36c2949f9817abd29f20b7ea5e8f244fbd982",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d9c3c739c8a9fc793264ca97fc5bac4427c2bddc4b95b8ed015acf5e847ca0fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Invoice Scanner cookies policy",
+      "description": "Invoice Scanner stores one necessary session cookie and remembers your billing view preference. No advertising or third-party tracking cookies are set.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Invoice Scanner cookies policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "59739fcbb36ca62966bec0b776c3a90e179d537efd2434898424bcc3ff2a4869",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:37126ff1a0592ed64f83a0ba8a1a5523afd1eb1e293ff8326d6087bb54730815",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Invoice Scanner refund and cancellation policy",
+      "description": "How to cancel a paid plan, when a refund is issued, and how to ask for one. The plan stays active to the end of the period you paid for.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Invoice Scanner refund and cancellation policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "765e3052358ba0e2b84d875746e395906746366ec3badc498ce1412a96ab45c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:77c3c2521b81f0dc641fe2915ea29e8b564e1083c958348f8206b782d3cca387",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    }
+  ],
   "nav": [
-  {
-    "label": "Scanner",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Scanner",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Invoice to CSV",
-        "href": "/invoice-to-csv/"
-      },
-      {
-        "label": "Invoice OCR",
-        "href": "/invoice-ocr/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Invoice to CSV",
+          "href": "/invoice-to-csv/"
+        },
+        {
+          "label": "Invoice OCR",
+          "href": "/invoice-ocr/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#f392a6",
-  "surface": "#fffbf4",
-  "text": "#2b1319",
-  "accent": "#9c1236",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "scanner",
-    "worked-example",
-    "extracted-fields",
-    "totals-check",
-    "how-it-reads",
-    "batch-and-duplicates",
-    "faq",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f392a6",
     "surface": "#fffbf4",
     "text": "#2b1319",
     "accent": "#9c1236",
-    "secondary": "#f6d75a",
-    "gradient": {
-      "angle": 150,
-      "from": "#e98399",
-      "to": "#d96c84"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "scanner",
+      "worked-example",
+      "extracted-fields",
+      "totals-check",
+      "how-it-reads",
+      "batch-and-duplicates",
+      "faq",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f392a6",
+      "surface": "#fffbf4",
+      "text": "#2b1319",
+      "accent": "#9c1236",
+      "secondary": "#f6d75a",
+      "gradient": {
+        "angle": 150,
+        "from": "#e98399",
+        "to": "#d96c84"
+      },
+      "font": "\"Karla\", \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Besley\", Georgia, \"Times New Roman\", serif"
     },
-    "font": "\"Karla\", \"Helvetica Neue\", Arial, sans-serif",
-    "headingFont": "\"Besley\", Georgia, \"Times New Roman\", serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "input": "",
-    "primary": "",
-    "secondary": "",
-    "notReady": "",
-    "statusStrip": "",
-    "steps": "",
-    "cards": "",
-    "faq": "",
-    "actions": "",
-    "media": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "input": "",
+      "primary": "",
+      "secondary": "",
+      "notReady": "",
+      "statusStrip": "",
+      "steps": "",
+      "cards": "",
+      "faq": "",
+      "actions": "",
+      "media": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A total only counts once it adds up.",
-    "lede": "Turn a supplier invoice into a checked CSV in your browser, with every uncertain field flagged before you download."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "常规单行页眉：左端 30px 双划线方标 + 字标，紧邻四条链接成组（约 28px 词距），右端一枚次按钮 Contac"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "group",
-        "variant": "首屏台面：复写粉场自页眉下连续铺到状态行，只包一行题名、纸白工单与贴台底的状态行",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑 Besley 600 题名贴内容左缘；题名与工单之间不放图片、眉标、徽章或导语",
-            "source": "scanner",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "纸白工单横贯内容宽（2px 车红边、0 圆角）：左页单据（投放井 + 识别文字），右页字段账列（八个可编辑字段 + 行项",
-            "capability": "invoice-scan"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "贴工单底边的一行 role=status 活文本：空闲报要给什么，运行报阶段与进度，成功报行数与校验结论，错误点名文件并"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "工单正下方的短答：行宽 70 字符，左对齐，段落间距清楚",
-        "source": "scanner",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "九拍走查：普通数字与正文同字号车红，金额在右侧等宽数字列对齐，合计一步用双划线收口",
-                "source": "worked-example"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "字段账列：左字段名、右等宽数字值，行距一致，无框无图标砖",
-                "source": "extracted-fields"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "结论行：每条标题点名抓什么错，一条双划线结论置于组首",
-                "source": "totals-check"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "无框题文行，两列错排：三种文件各占一行",
-                "source": "scanner"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "本地读取的边界行，整组落在浅粉下压阶 #FBE7EA 上",
-                "source": "how-it-reads"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "两档价与额度行：先写访客感受得到的好处，数量与价格等宽数字",
-                "source": "batch-and-duplicates"
-              },
-              {
-                "type": "media",
-                "variant": "栏宽 4:3 图版：月末那叠待录入的发票",
-                "source": "batch-and-duplicates"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "单列原生 details，问在上答在下，点击区 ≥48px",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "下压粉 #F6DDE2 收尾带横贯内容宽，左端一段 4px 车红双划线，唯一一条带下划线的工具动词链接回 #tool"
-      },
-      {
-        "type": "footer",
-        "variant": "纸白页脚：左列方标、字标与两行小字；右列三组链接"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/invoice-to-csv/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页同一页眉"
-        },
-        {
-          "type": "group",
-          "variant": "首屏台面：复写粉场，包住一行题名、按 CSV 变体预置的纸白工单与状态行",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "只渲染冻结 H1 一行，贴内容左缘",
-              "source": "scanner",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "纸白工单横贯内容宽：左页投放井与识别文字，右页先是 12 列列图（旗标在列图上），再是字段账列与行数、合计结论、Down",
-              "capability": "invoice-to-csv"
-            },
-            {
-              "type": "statusStrip"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "工单正下方短答，行宽 70 字符",
-          "source": "scanner",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "12 行固定列名表：列名用等宽字，格式列写 YYYY-MM-DD 与两位小数，表头下 2px 墨线，偶行浅粉",
-                  "source": "csv-columns"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "列规则题文行：右表头重复、无标题行、去符号金额、保留前导零",
-                  "source": "csv-columns"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "五拍走查 + 三行示范表，金额等宽右对齐",
-                  "source": "worked-example"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "结论行，组首一条双划线",
-                  "source": "totals-check"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "症状标题 + 一句修法，两列错排",
-                  "source": "troubleshooting"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "三种读法 + 导入注意事项，落在浅粉下压阶上",
-                  "source": "import-to-accounting"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "两档额度与价格行：先写好处，额度与价格等宽数字",
-          "source": "pro-export"
-        },
-        {
-          "type": "actions",
-          "variant": "下压粉收尾带，唯一一条带下划线的工具动词链接回本页 #tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A total only counts once it adds up.",
+      "lede": "Turn a supplier invoice into a checked CSV in your browser, with every uncertain field flagged before you download."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/invoice-ocr/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页同一页眉"
-        },
-        {
-          "type": "group",
-          "variant": "首屏台面：复写粉场，包住一行题名、按 OCR 变体预置的纸白工单与状态行",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "只渲染冻结 H1 一行，贴内容左缘",
-              "source": "try-it",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "纸白工单横贯内容宽：左页是识别文字页（带逐字段置信旗标），右页是字段账列、合计结论与 Download CSV",
-              "capability": "invoice-ocr"
-            },
-            {
-              "type": "statusStrip"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "工单正下方短答，行宽 70 字符",
-          "source": "try-it",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四步拆解题文行，右缘对齐同一小数边",
-                  "source": "what-is-invoice-ocr"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "旗标与复核题文行，整组落在浅粉下压阶上",
-                  "source": "confidence-and-review"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "variant": "七拍说明：普通数字与正文同字号车红，标题在上、一句说明在下",
-          "source": "how-ocr-reads"
-        },
-        {
-          "type": "table",
-          "variant": "四行对照表：来源 / 怎么读 / 典型失败 / 页面上看到什么；手机重排成带标签行卡",
-          "source": "text-pdf-vs-scanned"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "本地与云端对照题文行，无框",
-                  "source": "local-vs-cloud"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "四拍试用步骤，末条讲读不出来时的恢复",
-                  "source": "try-it"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "单列原生 details",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "下压粉收尾带，唯一一条带下划线的工具动词链接回本页 #tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页同一页眉"
-        },
-        {
-          "type": "group",
-          "variant": "定价舞台：复写粉场，包住短题名与三张方案卡",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 + 月/年切换与省额说明，贴内容左缘，上方无长导语",
-              "source": "plans",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "Plans + PlanCard 三栏并排：Free / Pro（推荐：车红边带与唯一实心按钮）/ Studio；年付视",
-              "source": "plans"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "功能对比表：Pro 列浅粉着色，按小标题分组",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "单列原生 details，退款与取消就在问答里",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "下压粉收尾带，一条链接回首页 #tool 免费扫描"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页同一页眉"
-        },
-        {
-          "type": "group",
-          "variant": "联系台面：复写粉场包住题名与纸白表单",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "一行紧凑题名 + 一句说明，贴内容左缘",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "四类消息该带什么，无框题文行，两列错排",
-          "source": "write-about"
-        },
-        {
-          "type": "prose",
-          "variant": "安静的阅读块，行宽 68 字符",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "法务题名带：下压粉 #F6DDE2 平涂块横贯内容宽，左端一段 4px 车红双划线",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "纸白题名贴内容左缘，无导语",
-              "source": "files"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落，行宽 72 字符",
-          "source": "files"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "what-we-keep"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落，含指向 /contact/ 的原文链接",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "纸白题名贴内容左缘",
-              "source": "what-it-is"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "what-it-is"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "independent"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "your-responsibility"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "纸白题名贴内容左缘",
-              "source": "cookies-we-set"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "cookies-we-set"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "analytics"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "纸白题名贴内容左缘",
-              "source": "cancel"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "cancel"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落",
-          "source": "refund"
-        },
-        {
-          "type": "prose",
-          "variant": "单栏阅读段落，含指向 /contact/ 的原文链接",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1140,967 +518,1617 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/invoice-to-csv/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页同一页眉"
+          },
+          {
+            "type": "group",
+            "variant": "首屏台面：复写粉场，包住一行题名、按 CSV 变体预置的纸白工单与状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "只渲染冻结 H1 一行，贴内容左缘",
+                "source": "scanner",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "纸白工单横贯内容宽：左页投放井与识别文字，右页先是 12 列列图（旗标在列图上），再是字段账列与行数、合计结论、Down",
+                "capability": "invoice-to-csv"
+              },
+              {
+                "type": "statusStrip"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "工单正下方短答，行宽 70 字符",
+            "source": "scanner",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "12 行固定列名表：列名用等宽字，格式列写 YYYY-MM-DD 与两位小数，表头下 2px 墨线，偶行浅粉",
+                    "source": "csv-columns"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "列规则题文行：右表头重复、无标题行、去符号金额、保留前导零",
+                    "source": "csv-columns"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "五拍走查 + 三行示范表，金额等宽右对齐",
+                    "source": "worked-example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "结论行，组首一条双划线",
+                    "source": "totals-check"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "症状标题 + 一句修法，两列错排",
+                    "source": "troubleshooting"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三种读法 + 导入注意事项，落在浅粉下压阶上",
+                    "source": "import-to-accounting"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "两档额度与价格行：先写好处，额度与价格等宽数字",
+            "source": "pro-export"
+          },
+          {
+            "type": "actions",
+            "variant": "下压粉收尾带，唯一一条带下划线的工具动词链接回本页 #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/invoice-ocr/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页同一页眉"
+          },
+          {
+            "type": "group",
+            "variant": "首屏台面：复写粉场，包住一行题名、按 OCR 变体预置的纸白工单与状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "只渲染冻结 H1 一行，贴内容左缘",
+                "source": "try-it",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "纸白工单横贯内容宽：左页是识别文字页（带逐字段置信旗标），右页是字段账列、合计结论与 Download CSV",
+                "capability": "invoice-ocr"
+              },
+              {
+                "type": "statusStrip"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "工单正下方短答，行宽 70 字符",
+            "source": "try-it",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四步拆解题文行，右缘对齐同一小数边",
+                    "source": "what-is-invoice-ocr"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "旗标与复核题文行，整组落在浅粉下压阶上",
+                    "source": "confidence-and-review"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "七拍说明：普通数字与正文同字号车红，标题在上、一句说明在下",
+            "source": "how-ocr-reads"
+          },
+          {
+            "type": "table",
+            "variant": "四行对照表：来源 / 怎么读 / 典型失败 / 页面上看到什么；手机重排成带标签行卡",
+            "source": "text-pdf-vs-scanned"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "本地与云端对照题文行，无框",
+                    "source": "local-vs-cloud"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "四拍试用步骤，末条讲读不出来时的恢复",
+                    "source": "try-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "下压粉收尾带，唯一一条带下划线的工具动词链接回本页 #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页同一页眉"
+          },
+          {
+            "type": "group",
+            "variant": "定价舞台：复写粉场，包住短题名与三张方案卡",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 + 月/年切换与省额说明，贴内容左缘，上方无长导语",
+                "source": "plans",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "Plans + PlanCard 三栏并排：Free / Pro（推荐：车红边带与唯一实心按钮）/ Studio；年付视",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "功能对比表：Pro 列浅粉着色，按小标题分组",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details，退款与取消就在问答里",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "下压粉收尾带，一条链接回首页 #tool 免费扫描"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页同一页眉"
+          },
+          {
+            "type": "group",
+            "variant": "联系台面：复写粉场包住题名与纸白表单",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑题名 + 一句说明，贴内容左缘",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "四类消息该带什么，无框题文行，两列错排",
+            "source": "write-about"
+          },
+          {
+            "type": "prose",
+            "variant": "安静的阅读块，行宽 68 字符",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "法务题名带：下压粉 #F6DDE2 平涂块横贯内容宽，左端一段 4px 车红双划线",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "纸白题名贴内容左缘，无导语",
+                "source": "files"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落，行宽 72 字符",
+            "source": "files"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "what-we-keep"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落，含指向 /contact/ 的原文链接",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "纸白题名贴内容左缘",
+                "source": "what-it-is"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "what-it-is"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "independent"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "your-responsibility"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "纸白题名贴内容左缘",
+                "source": "cookies-we-set"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "cookies-we-set"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "analytics"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "法务题名带：下压粉平涂块，左端一段 4px 车红双划线",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "纸白题名贴内容左缘",
+                "source": "cancel"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "cancel"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落",
+            "source": "refund"
+          },
+          {
+            "type": "prose",
+            "variant": "单栏阅读段落，含指向 /contact/ 的原文链接",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规单行页眉：左端 30px 双划线方标 + 字标，紧邻四条链接成组（约 28px 词距），右端一枚次按钮 Contac"
+          },
+          {
+            "type": "group",
+            "variant": "首屏台面：复写粉场自页眉下连续铺到状态行，只包一行题名、纸白工单与贴台底的状态行",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑 Besley 600 题名贴内容左缘；题名与工单之间不放图片、眉标、徽章或导语",
+                "source": "scanner",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "纸白工单横贯内容宽（2px 车红边、0 圆角）：左页单据（投放井 + 识别文字），右页字段账列（八个可编辑字段 + 行项",
+                "capability": "invoice-scan"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "贴工单底边的一行 role=status 活文本：空闲报要给什么，运行报阶段与进度，成功报行数与校验结论，错误点名文件并"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "工单正下方的短答：行宽 70 字符，左对齐，段落间距清楚",
+            "source": "scanner",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "九拍走查：普通数字与正文同字号车红，金额在右侧等宽数字列对齐，合计一步用双划线收口",
+                    "source": "worked-example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "字段账列：左字段名、右等宽数字值，行距一致，无框无图标砖",
+                    "source": "extracted-fields"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "结论行：每条标题点名抓什么错，一条双划线结论置于组首",
+                    "source": "totals-check"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "无框题文行，两列错排：三种文件各占一行",
+                    "source": "scanner"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "本地读取的边界行，整组落在浅粉下压阶 #FBE7EA 上",
+                    "source": "how-it-reads"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "两档价与额度行：先写访客感受得到的好处，数量与价格等宽数字",
+                    "source": "batch-and-duplicates"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "栏宽 4:3 图版：月末那叠待录入的发票",
+                    "source": "batch-and-duplicates"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列原生 details，问在上答在下，点击区 ≥48px",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "下压粉 #F6DDE2 收尾带横贯内容宽，左端一段 4px 车红双划线，唯一一条带下划线的工具动词链接回 #tool"
+          },
+          {
+            "type": "footer",
+            "variant": "纸白页脚：左列方标、字标与两行小字；右列三组链接"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact message composer",
-    "summary": "Validates and tidies the visitor's contact message and counts its words before the site's contact endpoint sends it; no invoice file is involved.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace",
-        "count"
+    {
+      "id": "contact-message",
+      "title": "Contact message composer",
+      "summary": "Validates and tidies the visitor's contact message and counts its words before the site's contact endpoint sends it; no invoice file is involved.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace",
+          "count"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Message text is tidied in the browser; only what is sent through the contact form reaches the site owner.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email address we reply to",
+          "required": true
+        },
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "What this message is about",
+          "required": true,
+          "options": [
+            {
+              "value": "wrong-result",
+              "label": "A result that looks wrong"
+            },
+            {
+              "value": "missing-feature",
+              "label": "A missing feature"
+            },
+            {
+              "value": "billing",
+              "label": "A paid plan or billing question"
+            },
+            {
+              "value": "privacy",
+              "label": "A privacy or deletion request"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Message text is tidied in the browser; only what is sent through the contact form reaches the site owner.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Tidied message, ready to send"
+        }
+      ],
+      "states": {
+        "idle": "Form is empty; send is not ready.",
+        "working": "Message is being tidied and counted.",
+        "success": "Message sent; the status line confirms it.",
+        "error": "A required field is empty or the send failed; the status line names which.",
+        "empty": "No result yet"
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Email address we reply to",
-        "required": true
+      "validation": [
+        {
+          "id": "email",
+          "rule": "must contain an @ and a domain",
+          "message": "Enter the email address we should reply to."
+        },
+        {
+          "id": "message",
+          "rule": "at least 20 characters",
+          "message": "Add a little more detail so the message can be acted on."
+        }
+      ],
+      "limits": {
+        "notes": "Plain text only, 4,000 characters maximum; never include card numbers."
       },
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "What this message is about",
-        "required": true,
-        "options": [
-          {
-            "value": "wrong-result",
-            "label": "A result that looks wrong"
-          },
-          {
-            "value": "missing-feature",
-            "label": "A missing feature"
-          },
-          {
-            "value": "billing",
-            "label": "A paid plan or billing question"
-          },
-          {
-            "value": "privacy",
-            "label": "A privacy or deletion request"
-          }
-        ]
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Tidied message, ready to send"
-      }
-    ],
-    "states": {
-      "idle": "Form is empty; send is not ready.",
-      "working": "Message is being tidied and counted.",
-      "success": "Message sent; the status line confirms it.",
-      "error": "A required field is empty or the send failed; the status line names which.",
-      "empty": "No result yet"
-    },
-    "validation": [
-      {
-        "id": "email",
-        "rule": "must contain an @ and a domain",
-        "message": "Enter the email address we should reply to."
-      },
-      {
-        "id": "message",
-        "rule": "at least 20 characters",
-        "message": "Add a little more detail so the message can be acted on."
-      }
-    ],
-    "limits": {
-      "notes": "Plain text only, 4,000 characters maximum; never include card numbers."
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "invoice-scan",
-    "title": "Invoice Scanner workbench",
-    "jtbd": "Read a PDF, JPG or PNG invoice in the browser into vendor, invoice number, dates, currency, subtotal, tax, total and line items, flag uncertain fields, check subtotal plus tax against the total, and export the checked fields as CSV.",
-    "inputs": [
-      {
-        "id": "invoice",
-        "kind": "file",
-        "label": "Invoice file (PDF, JPG or PNG)",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "one-page supplier invoice; text-layer PDF, scanned PDF or phone JPG/PNG, up to 20 MB",
-          "content": "a supplier invoice"
-        }
-      },
-      {
-        "id": "invoice-text",
-        "kind": "text",
-        "label": "Recognised invoice text",
-        "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: 2026-04-03 Currency: USD Subtot",
-        "multiline": true,
-        "typical": {
+    {
+      "id": "invoice-scan",
+      "title": "Invoice Scanner workbench",
+      "jtbd": "Read a PDF, JPG or PNG invoice in the browser into vendor, invoice number, dates, currency, subtotal, tax, total and line items, flag uncertain fields, check subtotal plus tax against the total, and export the checked fields as CSV.",
+      "inputs": [
+        {
+          "id": "invoice",
+          "kind": "file",
+          "label": "Invoice file (PDF, JPG or PNG)",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "one-page supplier invoice; text-layer PDF, scanned PDF or phone JPG/PNG, up to 20 MB",
+            "content": "a supplier invoice"
+          }
+        },
+        {
+          "id": "invoice-text",
           "kind": "text",
-          "profile": "10–40 lines: 'Vendor: …', 'Invoice number: …', 'Invoice date: YYYY-MM-DD', 'Due date: YYYY-MM-DD', 'Currency: USD', 'Subtotal: 0.00', 'Tax: 0.00', 'Total: 0.00', then one 'Item: description | quantity",
-          "content": "recognised invoice text"
+          "label": "Recognised invoice text",
+          "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: 2026-04-03 Currency: USD Subtot",
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "10–40 lines: 'Vendor: …', 'Invoice number: …', 'Invoice date: YYYY-MM-DD', 'Due date: YYYY-MM-DD', 'Currency: USD', 'Subtotal: 0.00', 'Tax: 0.00', 'Total: 0.00', then one 'Item: description | quantity",
+            "content": "recognised invoice text"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "The extracted fields, the totals verdict and a CSV download",
-      "description": "Fields render as inputs [data-field=vendor|invoice_number|invoice_date|due_date|currency|subtotal|tax|total]; each line item as [data-line-item]; the live verdict line [data-tool-output] reads 'Subtot"
+      ],
+      "output": {
+        "label": "The extracted fields, the totals verdict and a CSV download",
+        "description": "Fields render as inputs [data-field=vendor|invoice_number|invoice_date|due_date|currency|subtotal|tax|total]; each line item as [data-line-item]; the live verdict line [data-tool-output] reads 'Subtot"
+      },
+      "acceptance": [
+        {
+          "id": "text-read-and-check",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "00417"
+            },
+            {
+              "kind": "contains",
+              "value": "1339.20"
+            },
+            {
+              "kind": "contains",
+              "value": "matches the total"
+            }
+          ]
+        },
+        {
+          "id": "pdf-fixture-read",
+          "given": {
+            "invoice-text": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "INV-2026-001"
+            },
+            {
+              "kind": "contains",
+              "value": "126.00"
+            }
+          ],
+          "files": {
+            "invoice": {
+              "name": "sample-invoice.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
+          }
+        },
+        {
+          "id": "gap-reported",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1350.00\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "does not match"
+            },
+            {
+              "kind": "contains",
+              "value": "10.80"
+            }
+          ]
+        },
+        {
+          "id": "empty-field-flagged",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Check this field"
+            }
+          ]
+        },
+        {
+          "id": "unsupported-file",
+          "given": {
+            "invoice-text": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not supported"
+            }
+          ],
+          "files": {
+            "invoice": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The invoice is read in the visitor's browser: PDF text is parsed locally and an image or scanned page goes through on-device OCR. No file and no document content leaves the device."
     },
-    "acceptance": [
-      {
-        "id": "text-read-and-check",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "00417"
-          },
-          {
-            "kind": "contains",
-            "value": "1339.20"
-          },
-          {
-            "kind": "contains",
-            "value": "matches the total"
+    {
+      "id": "invoice-to-csv",
+      "title": "Invoice to CSV workbench",
+      "jtbd": "Convert one invoice in the browser into a CSV with fixed columns — vendor, invoice number, dates, currency, subtotal, tax, total and one row per line item — and show the column map and flagged fields before download.",
+      "inputs": [
+        {
+          "id": "invoice",
+          "kind": "file",
+          "label": "Invoice file (PDF, JPG or PNG)",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "one-page supplier invoice; text-layer PDF, scanned PDF or phone JPG/PNG, up to 20 MB",
+            "content": "a supplier invoice"
           }
-        ]
-      },
-      {
-        "id": "pdf-fixture-read",
-        "given": {
-          "invoice-text": "sample text"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "INV-2026-001"
-          },
-          {
-            "kind": "contains",
-            "value": "126.00"
-          }
-        ],
-        "files": {
-          "invoice": {
-            "name": "sample-invoice.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
+        {
+          "id": "invoice-text",
+          "kind": "text",
+          "label": "Recognised invoice text",
+          "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: 2026-04-03 Currency: USD Subtot",
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "10–40 lines: labelled header lines ('Vendor:', 'Invoice number:', 'Invoice date:', 'Due date:', 'Currency:', 'Subtotal:', 'Tax:', 'Total:') then one 'Item: description | quantity | unit price | amount",
+            "content": "recognised invoice text"
           }
         }
+      ],
+      "output": {
+        "label": "The 12-column map, the row preview and the CSV file",
+        "description": "Before download the tool shows the fixed header row (vendor, invoice_number, invoice_date, due_date, currency, subtotal, tax, total, line_description, line_quantity, line_unit_price, line_amount) and"
       },
-      {
-        "id": "gap-reported",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1350.00\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "does not match"
+      "acceptance": [
+        {
+          "id": "columns-and-rows",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
           },
-          {
-            "kind": "contains",
-            "value": "10.80"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "invoice_number"
+            },
+            {
+              "kind": "contains",
+              "value": "line_amount"
+            },
+            {
+              "kind": "contains",
+              "value": "3 data rows"
+            }
+          ]
+        },
+        {
+          "id": "pdf-fixture-columns",
+          "given": {
+            "invoice-text": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "INV-2026-001"
+            },
+            {
+              "kind": "contains",
+              "value": "line_description"
+            }
+          ],
+          "files": {
+            "invoice": {
+              "name": "sample-invoice.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
           }
-        ]
+        },
+        {
+          "id": "flagged-in-column-map",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: Delivery | 1 | 248.00 | 248.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Check this field"
+            }
+          ]
+        },
+        {
+          "id": "gap-before-download",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1350.00\nItem: Delivery | 1 | 248.00 | 248.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "10.80"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The conversion runs in the visitor's browser; the file is never uploaded and no document content is recorded."
+    },
+    {
+      "id": "invoice-ocr",
+      "title": "Invoice OCR reader",
+      "jtbd": "OCR a photographed or scanned invoice in the browser, show recognised text with a confidence flag per field, mark fields that need checking, check subtotal plus tax against the total, and export the confirmed fields as CSV.",
+      "inputs": [
+        {
+          "id": "invoice",
+          "kind": "file",
+          "label": "Scanned or photographed invoice (PDF, JPG or PNG)",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "a JPG/PNG phone photo or a scanned PDF, flat page filling the frame, 300 dpi preferred, up to 20 MB",
+            "content": "a scanned or photographed invoice"
+          }
+        },
+        {
+          "id": "invoice-text",
+          "kind": "text",
+          "label": "Recognised invoice text",
+          "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: ? Currency: USD Subtotal: 1240.",
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "10–40 lines of OCR output: labelled header lines then 'Item: description | quantity | unit price | amount' rows; a value followed by ' ?' is a low-confidence reading and is flagged for checking",
+            "content": "recognised invoice text"
+          }
+        }
+      ],
+      "output": {
+        "label": "Recognised text, per-field confidence flags, the totals verdict and CSV export",
+        "description": "The recognised text sits beside the field ledger as editable text; a field whose value ended in '?' or came back empty shows the visible flag 'Check this field'; the live verdict line [data-tool-outpu"
       },
-      {
-        "id": "empty-field-flagged",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00"
+      "acceptance": [
+        {
+          "id": "recognised-text-and-flags",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Northline"
+            },
+            {
+              "kind": "contains",
+              "value": "00417"
+            },
+            {
+              "kind": "contains",
+              "value": "matches the total"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Check this field"
-          }
-        ]
-      },
-      {
-        "id": "unsupported-file",
-        "given": {
-          "invoice-text": "sample text"
+        {
+          "id": "low-confidence-mark",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417 ?\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Check this field"
+            },
+            {
+              "kind": "contains",
+              "value": "1339.20"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "not supported"
-          }
-        ],
-        "files": {
-          "invoice": {
-            "name": "notes.txt",
-            "mimeType": "text/plain",
-            "base64": "aGVsbG8="
+        {
+          "id": "empty-tax-flagged",
+          "given": {
+            "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTotal: 1339.20"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Check this field"
+            },
+            {
+              "kind": "contains",
+              "value": "Tax"
+            }
+          ]
+        },
+        {
+          "id": "pdf-fixture-read",
+          "given": {
+            "invoice-text": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "INV-2026-001"
+            },
+            {
+              "kind": "contains",
+              "value": "126.00"
+            }
+          ],
+          "files": {
+            "invoice": {
+              "name": "sample-invoice.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "unsupported-file",
+          "given": {
+            "invoice-text": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not supported"
+            }
+          ],
+          "files": {
+            "invoice": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The OCR runs on the visitor's own computer with an on-device engine; the page image stays in the browser tab and no document content is recorded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Read a PDF, JPG or PNG invoice in the browser into vendor, invoice number, dates, currency, subtotal, tax, total and line items, flag uncertain fields, check subtotal plus tax against the total, and export the checked fields as CSV.",
+      "Convert one invoice in the browser into a CSV with fixed columns — vendor, invoice number, dates, currency, subtotal, tax, total and one row per line item — and show the column map and flagged fields before download.",
+      "OCR a photographed or scanned invoice in the browser, show recognised text with a confidence flag per field, mark fields that need checking, check subtotal plus tax against the total, and export the confirmed fields as CSV."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The invoice is read in the visitor's browser: PDF text is parsed locally and an image or scanned page goes through on-device OCR. No file and no document content leaves the device."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "invoice-to-csv",
-    "title": "Invoice to CSV workbench",
-    "jtbd": "Convert one invoice in the browser into a CSV with fixed columns — vendor, invoice number, dates, currency, subtotal, tax, total and one row per line item — and show the column map and flagged fields before download.",
-    "inputs": [
-      {
-        "id": "invoice",
-        "kind": "file",
-        "label": "Invoice file (PDF, JPG or PNG)",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "one-page supplier invoice; text-layer PDF, scanned PDF or phone JPG/PNG, up to 20 MB",
-          "content": "a supplier invoice"
-        }
-      },
-      {
-        "id": "invoice-text",
-        "kind": "text",
-        "label": "Recognised invoice text",
-        "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: 2026-04-03 Currency: USD Subtot",
-        "multiline": true,
-        "typical": {
-          "kind": "text",
-          "profile": "10–40 lines: labelled header lines ('Vendor:', 'Invoice number:', 'Invoice date:', 'Due date:', 'Currency:', 'Subtotal:', 'Tax:', 'Total:') then one 'Item: description | quantity | unit price | amount",
-          "content": "recognised invoice text"
-        }
-      }
-    ],
-    "output": {
-      "label": "The 12-column map, the row preview and the CSV file",
-      "description": "Before download the tool shows the fixed header row (vendor, invoice_number, invoice_date, due_date, currency, subtotal, tax, total, line_description, line_quantity, line_unit_price, line_amount) and"
-    },
-    "acceptance": [
-      {
-        "id": "columns-and-rows",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "invoice_number"
-          },
-          {
-            "kind": "contains",
-            "value": "line_amount"
-          },
-          {
-            "kind": "contains",
-            "value": "3 data rows"
-          }
-        ]
-      },
-      {
-        "id": "pdf-fixture-columns",
-        "given": {
-          "invoice-text": "sample text"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "INV-2026-001"
-          },
-          {
-            "kind": "contains",
-            "value": "line_description"
-          }
-        ],
-        "files": {
-          "invoice": {
-            "name": "sample-invoice.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
-          }
-        }
-      },
-      {
-        "id": "flagged-in-column-map",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Check this field"
-          }
-        ]
-      },
-      {
-        "id": "gap-before-download",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1350.00\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "10.80"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The conversion runs in the visitor's browser; the file is never uploaded and no document content is recorded."
-  },
-  {
-    "id": "invoice-ocr",
-    "title": "Invoice OCR reader",
-    "jtbd": "OCR a photographed or scanned invoice in the browser, show recognised text with a confidence flag per field, mark fields that need checking, check subtotal plus tax against the total, and export the confirmed fields as CSV.",
-    "inputs": [
-      {
-        "id": "invoice",
-        "kind": "file",
-        "label": "Scanned or photographed invoice (PDF, JPG or PNG)",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "a JPG/PNG phone photo or a scanned PDF, flat page filling the frame, 300 dpi preferred, up to 20 MB",
-          "content": "a scanned or photographed invoice"
-        }
-      },
-      {
-        "id": "invoice-text",
-        "kind": "text",
-        "label": "Recognised invoice text",
-        "placeholder": "Vendor: Northline Office Supply Invoice number: 00417 Invoice date: 2026-03-04 Due date: ? Currency: USD Subtotal: 1240.",
-        "multiline": true,
-        "typical": {
-          "kind": "text",
-          "profile": "10–40 lines of OCR output: labelled header lines then 'Item: description | quantity | unit price | amount' rows; a value followed by ' ?' is a low-confidence reading and is flagged for checking",
-          "content": "recognised invoice text"
-        }
-      }
-    ],
-    "output": {
-      "label": "Recognised text, per-field confidence flags, the totals verdict and CSV export",
-      "description": "The recognised text sits beside the field ledger as editable text; a field whose value ended in '?' or came back empty shows the visible flag 'Check this field'; the live verdict line [data-tool-outpu"
-    },
-    "acceptance": [
-      {
-        "id": "recognised-text-and-flags",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20\nItem: A4 copy paper, box of 5 | 4 | 38.00 | 152.00\nItem: Toner cartridge, black | 2 | 420.00 | 840.00\nItem: Delivery | 1 | 248.00 | 248.00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Northline"
-          },
-          {
-            "kind": "contains",
-            "value": "00417"
-          },
-          {
-            "kind": "contains",
-            "value": "matches the total"
-          }
-        ]
-      },
-      {
-        "id": "low-confidence-mark",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417 ?\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTax: 99.20\nTotal: 1339.20"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Check this field"
-          },
-          {
-            "kind": "contains",
-            "value": "1339.20"
-          }
-        ]
-      },
-      {
-        "id": "empty-tax-flagged",
-        "given": {
-          "invoice-text": "Vendor: Northline Office Supply\nInvoice number: 00417\nInvoice date: 2026-03-04\nDue date: 2026-04-03\nCurrency: USD\nSubtotal: 1240.00\nTotal: 1339.20"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Check this field"
-          },
-          {
-            "kind": "contains",
-            "value": "Tax"
-          }
-        ]
-      },
-      {
-        "id": "pdf-fixture-read",
-        "given": {
-          "invoice-text": "sample text"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "INV-2026-001"
-          },
-          {
-            "kind": "contains",
-            "value": "126.00"
-          }
-        ],
-        "files": {
-          "invoice": {
-            "name": "sample-invoice.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
-          }
-        }
-      },
-      {
-        "id": "unsupported-file",
-        "given": {
-          "invoice-text": "sample text"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "not supported"
-          }
-        ],
-        "files": {
-          "invoice": {
-            "name": "notes.txt",
-            "mimeType": "text/plain",
-            "base64": "aGVsbG8="
-          }
-        },
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The OCR runs on the visitor's own computer with an on-device engine; the page image stays in the browser tab and no document content is recorded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read a PDF, JPG or PNG invoice in the browser into vendor, invoice number, dates, currency, subtotal, tax, total and line items, flag uncertain fields, check subtotal plus tax against the total, and export the checked fields as CSV.","Convert one invoice in the browser into a CSV with fixed columns — vendor, invoice number, dates, currency, subtotal, tax, total and one row per line item — and show the column map and flagged fields before download.","OCR a photographed or scanned invoice in the browser, show recognised text with a confidence flag per field, mark fields that need checking, check subtotal plus tax against the total, and export the confirmed fields as CSV."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "9147305ca30918b4bb06868b235784a709034f684870debbcc1f187c3ae913f9",
   "assetPlan": [
-  {
-    "path": "/images/month-end-invoice-pile.png",
-    "subject": "A month-end stack of supplier invoices and receipts fanned out on a desk beside a laptop",
-    "purpose": "",
-    "alt": "A stack of supplier invoices and receipts fanned out on a desk beside an open laptop.",
-    "source": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/",
-    "license": "pexels-license",
-    "attribution": "kaboompics via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "batch-and-duplicates",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a column-width figure inside the batch section on the copy-pink field, cropped to 4:3, with a light carmine wash so it sits in the palette; no text over",
-    "shape": "4:3 landscape, 4px corners, no border, no shadow.",
-    "caption": "A month of supplier invoices, waiting to be entered one at a time."
-  },
-  {
-    "path": "/images/entities/vendor.svg",
-    "subject": "vendor",
-    "purpose": "",
-    "alt": "vendor",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vendor",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/invoice-number.svg",
-    "subject": "invoice_number",
-    "purpose": "",
-    "alt": "invoice_number",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "invoice_number",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/invoice-date.svg",
-    "subject": "invoice_date",
-    "purpose": "",
-    "alt": "invoice_date",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "invoice_date",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/due-date.svg",
-    "subject": "due_date",
-    "purpose": "",
-    "alt": "due_date",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "due_date",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/currency.svg",
-    "subject": "currency",
-    "purpose": "",
-    "alt": "currency",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "currency",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/subtotal.svg",
-    "subject": "subtotal",
-    "purpose": "",
-    "alt": "subtotal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "subtotal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tax.svg",
-    "subject": "tax",
-    "purpose": "",
-    "alt": "tax",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tax",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/total.svg",
-    "subject": "total",
-    "purpose": "",
-    "alt": "total",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "total",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/line-description.svg",
-    "subject": "line_description",
-    "purpose": "",
-    "alt": "line_description",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "line_description",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/line-quantity.svg",
-    "subject": "line_quantity",
-    "purpose": "",
-    "alt": "line_quantity",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "line_quantity",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/line-unit-price.svg",
-    "subject": "line_unit_price",
-    "purpose": "",
-    "alt": "line_unit_price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "line_unit_price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/line-amount.svg",
-    "subject": "line_amount",
-    "purpose": "",
-    "alt": "line_amount",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "line_amount",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/text-pdf.svg",
-    "subject": "Text-based PDF exported from billing software",
-    "purpose": "",
-    "alt": "Text-based PDF exported from billing software",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "text-pdf",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/scanned-pdf.svg",
-    "subject": "Scanned paper invoice saved as PDF or JPG",
-    "purpose": "",
-    "alt": "Scanned paper invoice saved as PDF or JPG",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "scanned-pdf",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/phone-photo.svg",
-    "subject": "Phone photo of a printed invoice",
-    "purpose": "",
-    "alt": "Phone photo of a printed invoice",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "phone-photo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/handwritten.svg",
-    "subject": "Handwritten or carbon-copy invoice",
-    "purpose": "",
-    "alt": "Handwritten or carbon-copy invoice",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "handwritten",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price-monthly.svg",
-    "subject": "Price, monthly",
-    "purpose": "",
-    "alt": "Price, monthly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price, monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price-yearly.svg",
-    "subject": "Price, yearly",
-    "purpose": "",
-    "alt": "Price, yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price, yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/invoices-per-batch.svg",
-    "subject": "Invoices per batch",
-    "purpose": "",
-    "alt": "Invoices per batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Invoices per batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-invoices-per-month.svg",
-    "subject": "Batch invoices per month",
-    "purpose": "",
-    "alt": "Batch invoices per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch invoices per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/duplicate-invoice-checks-per-month.svg",
-    "subject": "Duplicate invoice checks per month",
-    "purpose": "",
-    "alt": "Duplicate invoice checks per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Duplicate invoice checks per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/merged-excel-exports-per-month.svg",
-    "subject": "Merged Excel exports per month",
-    "purpose": "",
-    "alt": "Merged Excel exports per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Merged Excel exports per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/month-end-invoice-pile.png",
+      "subject": "A month-end stack of supplier invoices and receipts fanned out on a desk beside a laptop",
+      "purpose": "",
+      "alt": "A stack of supplier invoices and receipts fanned out on a desk beside an open laptop.",
+      "source": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "batch-and-duplicates",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a column-width figure inside the batch section on the copy-pink field, cropped to 4:3, with a light carmine wash so it sits in the palette; no text over",
+      "shape": "4:3 landscape, 4px corners, no border, no shadow.",
+      "caption": "A month of supplier invoices, waiting to be entered one at a time."
+    },
+    {
+      "path": "/images/entities/vendor.svg",
+      "subject": "vendor",
+      "purpose": "",
+      "alt": "vendor",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vendor",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/invoice-number.svg",
+      "subject": "invoice_number",
+      "purpose": "",
+      "alt": "invoice_number",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "invoice_number",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/invoice-date.svg",
+      "subject": "invoice_date",
+      "purpose": "",
+      "alt": "invoice_date",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "invoice_date",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/due-date.svg",
+      "subject": "due_date",
+      "purpose": "",
+      "alt": "due_date",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "due_date",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/currency.svg",
+      "subject": "currency",
+      "purpose": "",
+      "alt": "currency",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "currency",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/subtotal.svg",
+      "subject": "subtotal",
+      "purpose": "",
+      "alt": "subtotal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "subtotal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tax.svg",
+      "subject": "tax",
+      "purpose": "",
+      "alt": "tax",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tax",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/total.svg",
+      "subject": "total",
+      "purpose": "",
+      "alt": "total",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "total",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/line-description.svg",
+      "subject": "line_description",
+      "purpose": "",
+      "alt": "line_description",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "line_description",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/line-quantity.svg",
+      "subject": "line_quantity",
+      "purpose": "",
+      "alt": "line_quantity",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "line_quantity",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/line-unit-price.svg",
+      "subject": "line_unit_price",
+      "purpose": "",
+      "alt": "line_unit_price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "line_unit_price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/line-amount.svg",
+      "subject": "line_amount",
+      "purpose": "",
+      "alt": "line_amount",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "line_amount",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/text-pdf.svg",
+      "subject": "Text-based PDF exported from billing software",
+      "purpose": "",
+      "alt": "Text-based PDF exported from billing software",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "text-pdf",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scanned-pdf.svg",
+      "subject": "Scanned paper invoice saved as PDF or JPG",
+      "purpose": "",
+      "alt": "Scanned paper invoice saved as PDF or JPG",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scanned-pdf",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/phone-photo.svg",
+      "subject": "Phone photo of a printed invoice",
+      "purpose": "",
+      "alt": "Phone photo of a printed invoice",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "phone-photo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/handwritten.svg",
+      "subject": "Handwritten or carbon-copy invoice",
+      "purpose": "",
+      "alt": "Handwritten or carbon-copy invoice",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "handwritten",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price-monthly.svg",
+      "subject": "Price, monthly",
+      "purpose": "",
+      "alt": "Price, monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price, monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price-yearly.svg",
+      "subject": "Price, yearly",
+      "purpose": "",
+      "alt": "Price, yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price, yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/invoices-per-batch.svg",
+      "subject": "Invoices per batch",
+      "purpose": "",
+      "alt": "Invoices per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Invoices per batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-invoices-per-month.svg",
+      "subject": "Batch invoices per month",
+      "purpose": "",
+      "alt": "Batch invoices per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch invoices per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/duplicate-invoice-checks-per-month.svg",
+      "subject": "Duplicate invoice checks per month",
+      "purpose": "",
+      "alt": "Duplicate invoice checks per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Duplicate invoice checks per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/merged-excel-exports-per-month.svg",
+      "subject": "Merged Excel exports per month",
+      "purpose": "",
+      "alt": "Merged Excel exports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Merged Excel exports per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{\n  --background:#F392A6;\n  --surface:#FFFBF4;\n  --surface-alt:#FBE7EA;\n  --surface-press:#F6DDE2;\n  --text:#2B1319;\n  --accent:#9C1236;\n  --on-accent:#FFFFFF;\n  --secondary:#F6D75A;\n  --line:#8A6A72;\n  --line-strong:#6E4750;\n  --flag:#F9E39B;\n  --flag-ink:#3A2408;\n  --radius:2px;\n  --radius-block:4px;\n  --rule:4px;\n  --font-display:\"Besley\",Georgia,\"Times New Roman\",serif;\n  --font-body:\"Karla\",\"Helvetica Neue\",Arial,sans-serif;\n  --float-shadow:0 8px 24px rgba(43,19,25,.18);\n}\nhtml{background:#F392A6;color:#2B1319;font-family:var(--font-body);line-height:1.6;-webkit-text-size-adjust:100%;}\nbody{background:#F392A6;color:#2B1319;font-family:var(--font-body);font-size:17px;line-height:1.6;font-variant-numeric:tabular-nums;}\nh1,h2,h3,.ss-brand span{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;}\n::selection{background:#9C1236;color:#FFFBF4;}\n.ss-primary{background:#9C1236;color:#FFFFFF;border:2px solid #9C1236;border-radius:2px;min-height:52px;font-weight:700;}\n.ss-primary:hover{background:#7F0E2B;border-color:#7F0E2B;}\n.ss-primary:active{background:#6A0B23;border-color:#6A0B23;}\n.ss-primary:focus-visible{outline:3px solid #2B1319;outline-offset:2px;}\n.ss-primary[aria-disabled=\"true\"]{background:#9E5B6B;border-color:#9E5B6B;color:#FFF8F5;cursor:not-allowed;}\n.ss-secondary{background:#FFFBF4;color:#2B1319;border:2px solid #2B1319;border-radius:2px;min-height:46px;}\n.ss-secondary:hover{background:#FBE7EA;border-color:#9C1236;}\n.ss-secondary:focus-visible{outline:3px solid #2B1319;outline-offset:2px;}\n.ss-field-control{background:#FFFBF4;color:#2B1319;border:2px solid #8A6A72;border-radius:2px;}\n.ss-field-control:hover{border-color:#6E4750;}\n.ss-field-control:focus-visible{outline:3px solid #9C1236;outline-offset:1px;border-color:#9C1236;}\n.ss-drop{border:2px dashed #8A6A72;border-radius:2px;background:#FBE7EA;}\n.ss-drop:hover,.ss-drop[data-drag]{border-color:#9C1236;background:#F6DDE2;}\n.flag{background:#F9E39B;color:#3A2408;border-radius:2px;padding:2px 8px;}\n.double-rule{border-bottom:var(--rule) solid #9C1236;box-shadow:0 calc(var(--rule) + 3px) 0 0 #9C1236;}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "invoice-scan",
-    "invoice-to-csv",
-    "invoice-ocr"
+    "executableCapabilityIds": [
+      "contact-message",
+      "invoice-scan",
+      "invoice-to-csv",
+      "invoice-ocr"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Besley:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Besley:wght@400;700&display=swap"],
   "ogImage": "/images/month-end-invoice-pile.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Scanner",
-    "links": [
-      {
-        "label": "Scanner",
-        "href": "/"
-      },
-      {
-        "label": "Invoice to CSV",
-        "href": "/invoice-to-csv/"
-      },
-      {
-        "label": "Invoice OCR",
-        "href": "/invoice-ocr/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Company",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund and cancellation",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Scanner",
+      "links": [
+        {
+          "label": "Scanner",
+          "href": "/"
+        },
+        {
+          "label": "Invoice to CSV",
+          "href": "/invoice-to-csv/"
+        },
+        {
+          "label": "Invoice OCR",
+          "href": "/invoice-ocr/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Invoice Scanner is an independent site run by its owner and is not affiliated with the brands and tools it names. It reads the invoice you give it and checks the arithmetic; it is not accounting, tax or legal advice.",
+  "analyticsTags": {
+    "ga4": "G-Q6WFD56ML1",
+    "clarity": "101f7nm66qw",
+    "gtm": "GTM-P2TLKN9V",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "invoicescanner.net"
+    }
   }
-],
-  "footerNote": "Invoice Scanner is an independent site run by its owner and is not affiliated with the brands and tools it names. It reads the invoice you give it and checks the arithmetic; it is not accounting, tax or legal advice."
 }
