@@ -264,21 +264,43 @@ async function main() {
       await checkOverflow(desktop.page, "desktop");
     }
 
-    // Pricing toggle: monthly and annual both render a checkout link for paid tiers.
+    // Pricing toggle: with payment keys bound, monthly and annual each show
+    // their own checkout links; without keys, no checkout control is shown.
     await desktop.page.goto(BASE + "/pricing/", { waitUntil: "networkidle", timeout: 45000 });
-    const planInfo = await desktop.page.evaluate(() => {
-      const links = Array.from(document.querySelectorAll("a[data-shipsite-checkout]")).map((a) => ({
-        product: a.getAttribute("data-product"),
-        href: a.getAttribute("href"),
-        visible: !!(a.offsetWidth || a.offsetHeight || a.getClientRects().length),
-      }));
-      const toggle = document.querySelector("[data-billing-toggle]");
-      return { links, toggle: !!toggle };
-    });
+    const payStatus = await desktop.page.evaluate(() =>
+      fetch("/api/pay/status")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    );
+    const keysBound = !!(payStatus && payStatus.keysBound === true && payStatus.mode !== "setup" && payStatus.ready !== false);
+    const readPlans = () =>
+      desktop.page.evaluate(() => {
+        const visible = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+        const shown = Array.from(document.querySelectorAll(".ss-plans")).filter(visible);
+        const links = shown
+          .flatMap((set) => Array.from(set.querySelectorAll("a[data-shipsite-checkout]")))
+          .filter(visible)
+          .map((a) => ({ product: a.getAttribute("data-product"), href: a.getAttribute("href") || "" }));
+        return { links, setName: shown[0]?.getAttribute("data-period") || "" };
+      });
+    const monthly = await readPlans();
+    await desktop.page.locator(".ss-billing-toggle button", { hasText: "Yearly" }).click();
+    await desktop.page.waitForTimeout(200);
+    const yearly = await readPlans();
+    await desktop.page.locator(".ss-billing-toggle button", { hasText: "Monthly" }).click();
+    await desktop.page.waitForTimeout(200);
+    const pricingOk = keysBound
+      ? monthly.setName === "monthly" &&
+        yearly.setName === "yearly" &&
+        monthly.links.some((l) => l.product === "pro-monthly" && l.href.includes("/api/pay/checkout?plan=")) &&
+        monthly.links.some((l) => l.product === "studio-monthly") &&
+        yearly.links.some((l) => l.product === "pro-yearly" && l.href.includes("/api/pay/checkout?plan=")) &&
+        yearly.links.some((l) => l.product === "studio-yearly")
+      : monthly.links.length === 0 && yearly.links.length === 0;
     result.controls.push({
       name: "pricing",
-      ok: planInfo.links.length >= 2 && planInfo.links.every((l) => (l.href || "").includes("/api/pay/checkout")),
-      detail: `checkout links=${planInfo.links.length} toggle=${planInfo.toggle}`,
+      ok: pricingOk,
+      detail: `keysBound=${keysBound} monthly=${monthly.setName}:${monthly.links.map((l) => l.product).join(",")} yearly=${yearly.setName}:${yearly.links.map((l) => l.product).join(",")}`,
     });
 
     // Contact form present with email, message, status line.
