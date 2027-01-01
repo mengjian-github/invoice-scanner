@@ -202,7 +202,7 @@
     {
       "id": "batch-and-duplicates",
       "title": "When you have a stack, not a sheet",
-      "body": "Single invoices stay free with no count limit. Paid plans exist for the month-end pile: batch extraction, duplicate invoice detection and one merged export.",
+      "body": "Single invoices stay free with no count limit. Paid plans exist for the month-end pile: batch extraction, [duplicate invoice detection](/invoice-to-csv/#pro-export) and one merged export.",
       "items": [
         {
           "title": "Pro — $9 a month, or $85 a year",

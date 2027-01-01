@@ -203,7 +203,7 @@
         },
         {
           "title": "Where the rest of the workflow lives",
-          "body": "One invoice at a time is what this page is for. A batch of supplier bills, a duplicate check across several months, or one merged spreadsheet belongs to the Pro plans described on the [pricing page](/pricing/), which accept the same kinds of files this invoice OCR reader takes. Nothing about the reading method changes with a plan."
+          "body": "One invoice at a time is what this page is for. A batch of supplier bills, a duplicate check across several months, or one merged spreadsheet belongs to the Pro plans described on the [pricing page](/pricing/), which accept the same kinds of files this invoice OCR reader takes. Nothing about the reading method changes with a plan. How a repeat is caught across a batch is set out under [duplicate invoice detection](/invoice-to-csv/#pro-export) on the invoice to CSV page."
         }
       ]
     },
