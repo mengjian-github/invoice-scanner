@@ -224,8 +224,8 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 
 // The buy press reports before checkout begins, carrying the plan and, when
 // the pricing contract supplies one, its price. It keeps the funnel's own
-c ta_click name and tags, so the kit's copy in the same dispatch is never
-counted twice (the second same-key report inside a second is dropped).
+// cta_click name and tags, so the kit's copy in the same dispatch is never
+// counted twice (the second same-key report inside a second is dropped).
 function BuyLink({ moment, offer, marks, style, children }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; style?: CSSProperties; children: ReactNode }) {
   const ref = useRef<HTMLAnchorElement | null>(null);
   useEffect(() => {
