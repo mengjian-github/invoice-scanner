@@ -21,6 +21,23 @@ function watch(): void {
   if (w.__shipsiteKit) return;
   w.__shipsiteKit = true;
   installFileChecks(serverFileTools);
+  // A paid session is known only from the site's own pay status. When it
+  // clearly reports an active plan or subscription, this page's tool runs
+  // are reported with paid: true; unknown stays unmarked, never guessed.
+  let paidSession = false;
+  const paidMark = () => paidSession ? { paid: true } : {};
+  try {
+    fetch("/api/pay/status", { cache: "no-store", credentials: "same-origin" })
+      .then((status) => status.ok && /application\/json/i.test(status.headers.get("content-type") || "")
+        ? status.json() : null)
+      .then((data) => {
+        if (!data || typeof data !== "object") return;
+        const sub = (data as any).subscription;
+        paidSession = sub?.active === true || sub?.status === "active" ||
+          (data as any).active === true || (data as any).subscribed === true;
+      })
+      .catch(() => {});
+  } catch { /* the page keeps working */ }
   const retried = new Set<string>();
   function checkStyle(node: EventTarget | null, failed = false) {
     if (!(node instanceof HTMLLinkElement) || !node.relList.contains("stylesheet") || node.disabled ||
@@ -130,12 +147,12 @@ function watch(): void {
         // outside trackSeen's short duplicate window by the time it ends.
         const reported = w.__shipsiteEvents?.some((row: {name:string; path:string; at:string; kit?:boolean}) =>
           !row.kit && row.name === "task_start" && row.path === input.path && Date.parse(row.at) >= input.at);
-        if (start && !reported) trackSeen(start.name, start.props, true);
+        if (start && !reported) trackSeen(start.name, { ...start.props, ...paidMark() }, true);
       }
       const step = toolStep(run, before, after, root.getAttribute("data-error") || root.getAttribute("data-task-reason"));
       if (step?.name === "task_error") failureHint("APP", root);
       else if (after !== "error") root.querySelector?.("[data-ss-fault]")?.remove();
-      if (step) trackSeen(step.name, step.props, true);
+      if (step) trackSeen(step.name, { ...step.props, ...paidMark() }, true);
     }
   }).observe(document.documentElement, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
   document.addEventListener("click", (event) => {

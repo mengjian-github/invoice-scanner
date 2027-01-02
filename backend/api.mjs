@@ -87,15 +87,39 @@ async function entitlementFor(env, user) {
   if (!env.DB || !user) return { plan: "free", tierId: "free", billingPeriod: null, status: "free" };
   try {
     const rows = [
-      user.id ? await env.DB.prepare("SELECT tier_id,billing_period,status,current_period_end FROM shipsite_entitlements WHERE subject=?").bind(user.id).first() : null,
-      user.email ? await env.DB.prepare("SELECT tier_id,billing_period,status,current_period_end FROM shipsite_entitlements WHERE email=?").bind(user.email).first() : null,
+      user.id ? await env.DB.prepare("SELECT tier_id,billing_period,status,current_period_end,order_id FROM shipsite_entitlements WHERE subject=?").bind(user.id).first() : null,
+      user.email ? await env.DB.prepare("SELECT tier_id,billing_period,status,current_period_end,order_id FROM shipsite_entitlements WHERE email=?").bind(user.email).first() : null,
     ].filter(Boolean);
     const active = rows.find((row) => !/^(canceled|refunded|inactive|expired)$/i.test(String(row.status || "active"))) || null;
     if (!active) return { plan: "free", tierId: "free", billingPeriod: null, status: "free" };
     const tier = findTier(active.tier_id);
     const family = tier ? tier.family || String(active.tier_id).split("-")[0] : "free";
-    return { plan: family, tierId: active.tier_id, billingPeriod: active.billing_period, status: active.status };
+    return { plan: family, tierId: active.tier_id, billingPeriod: active.billing_period, status: active.status, orderId: active.order_id || null };
   } catch { return { plan: "free", tierId: "free", billingPeriod: null, status: "free" }; }
+}
+
+// Server-only post-payment use event (funnel step 8). Carries the same
+// order_id digest (SHA-256 of the Stripe Checkout session id) as the
+// purchase and checkout_started events, so a paid action is attributed to the
+// purchase session that unlocked it. Only the paid batch path reaches this.
+async function recordPaidTask(env, ent) {
+  if (!env?.DB || !ent || ent.plan === "free") return;
+  let orderDigest = null;
+  let offerId = "";
+  if (ent.orderId) {
+    try {
+      const ord = await env.DB.prepare("SELECT checkout_session_id,offer_id FROM shipsite_orders WHERE id=?").bind(ent.orderId).first();
+      if (ord?.checkout_session_id) orderDigest = await orderIdDigest(ord.checkout_session_id);
+      if (ord?.offer_id) offerId = cleanToken(ord.offer_id);
+    } catch { /* attribution is best effort */ }
+  }
+  await recordServerEvent(env, "paid_task", {
+    plan: ent.tierId,
+    provider: "stripe",
+    ...(orderDigest ? { order_id: orderDigest } : {}),
+    ...(offerId ? { offer_id: offerId } : {}),
+    ...(paymentEnv(env).mode === "test" ? { test: true } : {}),
+  });
 }
 
 // ---- usage ----------------------------------------------------------------
@@ -335,6 +359,7 @@ async function handleBatch(request, env, pathname) {
         .bind(id, subject, batchId, 1, String(inv.fingerprint), now).run();
     }
     await bumpUsage(env, subject, month, "invoices", invoices.length);
+    await recordPaidTask(env, ent);
     const updated = await usageRow(env, subject, month);
     return json({ batchId, accepted: invoices.length, usedThisMonth: Number(updated.invoices || 0), limit: limit.batchInvoices });
   }
