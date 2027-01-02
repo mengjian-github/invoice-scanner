@@ -35,6 +35,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { track } from "../lib/shipsite-events";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -51,6 +52,10 @@ export type PaywallOffer = {
   terms: string | null;
   /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
+  /** The entry price the pricing contract gives (4 for "$4 first month"); left out when unknown, never guessed. */
+  price?: number;
+  /** The entry price's ISO currency ("USD"); left out when unknown. */
+  currency?: string;
 };
 
 export type PaywallExperiment = { id: string; variant: string };
@@ -217,10 +222,38 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
+// The buy press reports before checkout begins, carrying the plan and, when
+// the pricing contract supplies one, its price. It keeps the funnel's own
+c ta_click name and tags, so the kit's copy in the same dispatch is never
+counted twice (the second same-key report inside a second is dropped).
+function BuyLink({ moment, offer, marks, style, children }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; style?: CSSProperties; children: ReactNode }) {
+  const ref = useRef<HTMLAnchorElement | null>(null);
+  useEffect(() => {
+    const link = ref.current;
+    if (!link) return;
+    const press = (event: Event) => {
+      if (!(event.target instanceof Node) || !link.contains(event.target) || event.defaultPrevented) return;
+      const props: Record<string, string | number | boolean> = {
+        plan_id: offer.tierId,
+        offer_id: offer.id,
+        moment,
+        ...(marks.variant ? { variant: marks.variant } : {}),
+        ...(typeof offer.price === "number" && Number.isFinite(offer.price) && offer.price > 0 ? { price: offer.price } : {}),
+        ...(offer.currency && /^[A-Za-z]{3}$/.test(offer.currency) ? { currency: offer.currency.toUpperCase() } : {}),
+      };
+      try { track("cta_click", props); } catch { /* the page keeps working */ }
+    };
+    // A window capture listener runs before the funnel's document capture, so the price-carrying report is the one kept.
+    window.addEventListener("click", press, { capture: true });
+    return () => window.removeEventListener("click", press, { capture: true });
+  }, [moment, offer, marks]);
+  return <a ref={ref} href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={style}>{children}</a>;
+}
+
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <BuyLink moment={moment} offer={offer} marks={marks} style={look.button}>{offer.button}</BuyLink>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -311,7 +344,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <BuyLink moment="wait" offer={offer} marks={marks} style={look.link}>{offer.button}</BuyLink>
         {offer.terms ? <span>{offer.terms}</span> : null}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
