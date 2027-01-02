@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { siteConfig } from "../../lib/site-config";
+import { SAMPLE_INVOICES } from "../../lib/samples";
 
 type Plan = {
   id: string;
@@ -159,6 +160,47 @@ function PlanSet({ plans, show, salesOpen }: { plans: Plan[]; show: boolean; sal
   );
 }
 
+function SampleValue({ sample }: { sample: (typeof SAMPLE_INVOICES)[number] }) {
+  const rows = sample.text.split("\n");
+  const value = (prefix: string) =>
+    rows.find((row) => row.startsWith(prefix))?.slice(prefix.length).trim() ?? "";
+  const items = rows.filter((row) => /\s\d+\s+\d+\.\d{2}\s+\d+\.\d{2}\s*$/.test(row)).length;
+  const subtotal = value("Subtotal");
+  const tax = value("VAT (20%)");
+  const total = value("Total due");
+  if (!subtotal || !tax || !total) return null;
+  const matches = Number(subtotal) + Number(tax) === Number(total);
+  return (
+    <section className="ss-section" id="sample-result">
+      <h2>What a paid plan does, on a sample you can check</h2>
+      <p className="ss-lede">
+        This is the built-in sample invoice ({sample.label}) the free tool reads on request. One
+        pass recognises {items} line items and these fields:
+      </p>
+      <table className="ss-table">
+        <caption>Result of reading {sample.label} with the tool</caption>
+        <tbody>
+          <tr><th scope="row">Vendor</th><td>{rows[0]}</td></tr>
+          <tr><th scope="row">Invoice number</th><td>{value("Invoice number:")}</td></tr>
+          <tr><th scope="row">Invoice date</th><td>{value("Invoice date:")}</td></tr>
+          <tr><th scope="row">Due date</th><td>{value("Due date:")}</td></tr>
+          <tr><th scope="row">Currency</th><td>{value("Currency:")}</td></tr>
+          <tr><th scope="row">Line items</th><td>{items}</td></tr>
+          <tr>
+            <th scope="row">Totals check</th>
+            <td>{`Subtotal ${subtotal} + tax ${tax} = total ${total}${matches ? " — matches" : ""}`}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="ss-lede">
+        A paid plan runs this same read across a whole batch of invoices and merges the rows into
+        one Excel workbook. Nothing here is invented: <a href="/#tool">run the sample yourself free</a>,
+        compare the result with the table above, and only then choose a plan.
+      </p>
+    </section>
+  );
+}
+
 export function PricingPlans() {
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
   const [statusReady, setStatusReady] = useState(true);
@@ -203,6 +245,32 @@ export function PricingPlans() {
       </div>
       <PlanSet plans={MONTHLY} show={period === "monthly"} salesOpen={salesOpen} />
       <PlanSet plans={YEARLY} show={period === "yearly"} salesOpen={salesOpen} />
+      <SampleValue sample={SAMPLE_INVOICES[0]} />
+      <section className="ss-section" id="refund-faq">
+        <h2>Refunds and cancelling</h2>
+        <p className="ss-lede">
+          The short version. The full policy is on the{" "}
+          <a href="/refund/">refund and cancellation page</a>.
+        </p>
+        <h3>Can I cancel a paid plan?</h3>
+        <p>
+          Yes, at any time, from your account. The plan stays active until the end of the period
+          you already paid for, and no renewal charge is made after that date.
+        </p>
+        <h3>Can I get a refund?</h3>
+        <p>
+          A monthly or yearly charge can be refunded within 14 days of the date it was taken. A
+          charge taken after you cancelled, or taken twice, is refunded in full. After 14 days,
+          cancelling stops the next charge; the current period is not refunded unless the charge
+          was made in error.
+        </p>
+        <h3>How do I ask for a refund?</h3>
+        <p>
+          Send the request through the <a href="/contact/">message form on the contact page</a>{" "}
+          with the email address on the account and the date of the charge. A refund is issued to
+          the original payment method.
+        </p>
+      </section>
     </div>
   );
 }
